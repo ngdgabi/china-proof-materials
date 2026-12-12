@@ -1,0 +1,8 @@
+node_modules/
+site/
+__pycache__/
+*.pyc
+.venv/
+.netlify
+.DS_Store
+*.log

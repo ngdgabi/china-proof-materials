@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>China-proof checker</title>
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<header class="top">
+  <div>
+    <p class="kicker" id="kicker">Offline screen</p>
+    <h1 id="title">China-proof checker</h1>
+    <p class="lede" id="lede"></p>
+  </div>
+  <div class="lang" role="group" aria-label="Language">
+    <button type="button" data-lang="hu">Magyar</button>
+    <button type="button" data-lang="en">English</button>
+    <button type="button" data-lang="zh">中文</button>
+  </div>
+</header>
+
+<main>
+  <section class="panel">
+    <div class="controls">
+      <label class="file">
+        <span id="label-files">Files</span>
+        <input id="files" type="file" multiple>
+      </label>
+      <label class="file">
+        <span id="label-folder">Folder</span>
+        <input id="folder" type="file" webkitdirectory multiple>
+      </label>
+      <button type="button" id="scan" class="primary"></button>
+      <button type="button" id="clear"></button>
+    </div>
+    <label class="paste-label" id="paste-label" for="paste"></label>
+    <textarea id="paste" rows="8" spellcheck="false"></textarea>
+    <p class="note" id="note"></p>
+  </section>
+
+  <section class="panel" id="results" hidden>
+    <div class="summary" id="summary"></div>
+    <div class="filters" id="filters"></div>
+    <div class="exports">
+      <button type="button" data-export="md">Markdown</button>
+      <button type="button" data-export="json">JSON</button>
+      <button type="button" data-export="html">HTML</button>
+    </div>
+    <div id="list"></div>
+  </section>
+</main>
+
+<footer>
+  <p id="foot"></p>
+</footer>
+<script type="module" src="./app.mjs"></script>
+</body>
+</html>
