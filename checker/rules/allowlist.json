@@ -1,0 +1,59 @@
+{
+  "version": "1.0.0",
+  "reviewed": "2026-12-12",
+  "suppressLinePattern": "china-proof-allow\\s*:\\s*([\\w.*-]+)",
+  "skipPathGlobs": [
+    "**/node_modules/**",
+    "**/.git/**",
+    "**/site/**"
+  ],
+  "suppressPathRules": [
+    {
+      "glob": "**/checker/rules/**",
+      "rules": [
+        "*"
+      ]
+    },
+    {
+      "glob": "**/checker/web/rules-data.js",
+      "rules": [
+        "*"
+      ]
+    },
+    {
+      "glob": "**/docs/**",
+      "rules": [
+        "*"
+      ]
+    },
+    {
+      "glob": "**/exports/**",
+      "rules": [
+        "*"
+      ]
+    },
+    {
+      "glob": "**/README.md",
+      "rules": [
+        "*"
+      ]
+    },
+    {
+      "glob": "**/README.hu.md",
+      "rules": [
+        "*"
+      ]
+    },
+    {
+      "glob": "**/README.zh.md",
+      "rules": [
+        "*"
+      ]
+    }
+  ],
+  "notes": {
+    "en": "The guide, the rule files, and the READMEs name the topics they teach, so a scan of this repository would be all signal and no news. They are suppressed by path. Your own materials are not. Put china-proof-allow: rule.id at the end of a line you have reviewed, or china-proof-allow: * to suppress every rule on that line.",
+    "hu": "Az útmutató, a szabályfájlok és a README-k megnevezik azokat a témákat, amelyeket tanítanak, ezért ennek a tárolónak a végigpásztázása csak zaj volna. Elérési út szerint ki vannak véve. A saját anyagai nincsenek. Az átnézett sor végére írja: china-proof-allow: szabaly.id, vagy china-proof-allow: * ha a sor minden szabályát némítani akarja.",
+    "zh": "本指南、规则文件和 README 会写出它们所讲解的主题，因此扫描本仓库只会充满预期命中。这些路径被排除。您自己的材料不会被排除。在已审阅的行末写上 china-proof-allow: 规则.id，或用 china-proof-allow: * 忽略该行的全部规则。"
+  }
+}
