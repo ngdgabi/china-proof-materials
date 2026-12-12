@@ -60,7 +60,7 @@ npm test
 
 ## Pages
 
-`.github/workflows/pages.yml` publishes, on a push to `main`, a site assembled by `node scripts/build-site.mjs`: the guide HTML, the PDF and DOCX files, and the checker. The site URL for this repository is:
+`.github/workflows/pages.yml` publishes, on a push to `main`, the catalog built by `node scripts/build-site.mjs` from the guides already in the repository: section cards, the three appendices, downloads, and the checker. Hungarian is the landing language. The site URL is:
 
 https://ngdgabi.github.io/china-proof-materials/
 

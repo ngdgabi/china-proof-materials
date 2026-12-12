@@ -5,22 +5,34 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>China-proof checker</title>
 <link rel="stylesheet" href="./styles.css">
+<script>
+try {
+  var t = localStorage.getItem("cpm-theme");
+  if (!t && matchMedia("(prefers-color-scheme: dark)").matches) t = "dark";
+  if (t) document.documentElement.dataset.theme = t;
+} catch (e) {}
+</script>
 </head>
 <body>
-<header class="top">
-  <div>
+<header class="bar">
+  <div class="bar-inner">
+    <a class="brand" id="catalog-link" href="../../index.html">Katalógus</a>
+    <div class="bar-actions">
+      <div class="seg" role="group" aria-label="Language">
+        <button type="button" data-lang="hu">Magyar</button>
+        <button type="button" data-lang="en">English</button>
+        <button type="button" data-lang="zh">中文</button>
+      </div>
+      <button type="button" class="icon-btn" id="theme-toggle" aria-pressed="false">Aa</button>
+    </div>
+  </div>
+</header>
+<main>
+  <div class="hero">
     <p class="kicker" id="kicker">Offline screen</p>
     <h1 id="title">China-proof checker</h1>
     <p class="lede" id="lede"></p>
   </div>
-  <div class="lang" role="group" aria-label="Language">
-    <button type="button" data-lang="hu">Magyar</button>
-    <button type="button" data-lang="en">English</button>
-    <button type="button" data-lang="zh">中文</button>
-  </div>
-</header>
-
-<main>
   <section class="panel">
     <div class="controls">
       <label class="file">
@@ -54,6 +66,7 @@
 <footer>
   <p id="foot"></p>
 </footer>
+<script src="./theme.js"></script>
 <script type="module" src="./app.mjs"></script>
 </body>
 </html>

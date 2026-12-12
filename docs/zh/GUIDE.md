@@ -36,7 +36,7 @@
                        记录的义务。
 ```
 
-Source: own editing with AI assistance
+来源：自行编辑，人工智能协助
 
 ## 1. 什么时候这些事才重要
 
@@ -337,4 +337,4 @@ GreatFire.org 公布它放在中国大陆境内的探测点对特定网址是否
 
 草稿的准备得到了人工智能的协助，作者审阅并定稿。
 
-第0节的图使用这一行：Source: own editing with AI assistance.
+第0节的图使用这一行：来源：自行编辑，人工智能协助.
