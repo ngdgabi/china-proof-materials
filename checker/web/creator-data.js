@@ -4,44 +4,77 @@ export const CREATOR = {
   "monogram": "NGD",
   "portrait": "checker/web/creator/gabor-daniel-nagy.jpg",
   "profileSource": "https://arts.u-szeged.hu/vallastudomany/munkatarsak/dr-habil-nagy-gabor",
-  "wechat": "sorkantir",
+  "wechat": {
+    "id": "sorkantir",
+    "icon": "wechat"
+  },
   "wechatLead": [
     "zh"
   ],
+  "supportLead": {
+    "zh": [
+      "alipay",
+      "wechat"
+    ]
+  },
   "links": [
     {
       "label": "Academia.edu",
-      "url": "https://u-szeged.academia.edu/G%C3%A1borD%C3%A1nielNagy"
+      "url": "https://u-szeged.academia.edu/G%C3%A1borD%C3%A1nielNagy",
+      "icon": "academia"
     },
     {
       "label": "LinkedIn",
-      "url": "https://hu.linkedin.com/in/gabor-daniel-nagy-41669088"
+      "url": "https://hu.linkedin.com/in/gabor-daniel-nagy-41669088",
+      "icon": "linkedin"
     },
     {
       "label": "Facebook",
-      "url": "https://www.facebook.com/gdnagy"
+      "url": "https://www.facebook.com/gdnagy",
+      "icon": "facebook"
     },
     {
       "label": "Instagram",
-      "url": "https://www.instagram.com/ngd123/"
+      "url": "https://www.instagram.com/ngd123/",
+      "icon": "instagram"
     },
     {
       "label": "X",
-      "url": "https://x.com/ngd123"
+      "url": "https://x.com/ngd123",
+      "icon": "x"
     },
     {
       "label": "GitHub",
-      "url": "https://github.com/ngdgabi"
+      "url": "https://github.com/ngdgabi",
+      "icon": "github"
     }
   ],
   "support": [
     {
+      "id": "paypal",
       "label": "PayPal",
-      "url": "https://paypal.me/ngd123"
+      "url": "https://paypal.me/ngd123",
+      "icon": "paypal"
     },
     {
+      "id": "revolut",
       "label": "Revolut",
-      "url": "https://revolut.me/ngd123"
+      "url": "https://revolut.me/ngd123",
+      "icon": "revolut"
+    },
+    {
+      "id": "alipay",
+      "label": "Alipay",
+      "url": null,
+      "icon": [
+        "alipay",
+        "stripe"
+      ],
+      "placeholder": {
+        "hu": "Alipay / kártya (Stripe) – hamarosan",
+        "en": "Alipay / card (Stripe) – coming soon",
+        "zh": "支付宝 / 银行卡（Stripe）——即将推出"
+      }
     }
   ],
   "text": {
@@ -79,6 +112,21 @@ export const CREATOR = {
       "hu": "",
       "en": "",
       "zh": "这些链接中的一部分服务，从中国大陆可能无法打开。此句只说明可达性，不评价这些服务。"
+    },
+    "legalNav": {
+      "hu": "Jogi szövegek",
+      "en": "Legal",
+      "zh": "法律文本"
+    },
+    "terms": {
+      "hu": "ÁSZF",
+      "en": "Terms of Service",
+      "zh": "服务条款"
+    },
+    "privacy": {
+      "hu": "Adatvédelmi nyilatkozat",
+      "en": "Privacy Notice",
+      "zh": "隐私声明"
     },
     "portraitAlt": {
       "hu": "Dr. habil. Nagy Gábor Dániel portréja",

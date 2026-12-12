@@ -99,7 +99,7 @@ function applyLanguage() {
   $("foot").textContent = text.foot;
   const mount = $("creator-mount");
   if (mount) {
-    mount.innerHTML = creatorBlockHtml(CREATOR, state.lang, mount.dataset.portrait || "./creator/gabor-daniel-nagy.jpg");
+    mount.innerHTML = creatorBlockHtml(CREATOR, state.lang, mount.dataset.portrait || "./creator/gabor-daniel-nagy.jpg", { here: "../../" });
   }
   document.title = text.title;
   const catalog = document.getElementById("catalog-link");

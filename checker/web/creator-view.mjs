@@ -1,8 +1,11 @@
 /**
  * HTML for the creator card and footer. Reads the object from creator.json.
- * Adding a support method or a profile link is a new entry in that file.
+ * A support entry with a url gets a QR code. A null url is a placeholder tile.
  * Optional textIds: [{ label: {hu,en,zh} | string, value, lead?: ["zh"] }].
  */
+
+import { BRAND_ICONS } from "./brand-icons.mjs";
+import { qrSvg } from "./qr.mjs";
 
 function escapeHtml(value) {
   return String(value ?? "")
@@ -19,6 +22,31 @@ function pick(map, lang) {
 
 function safeUrl(url) {
   return /^https:\/\/\S+$/.test(String(url || "")) ? String(url) : "";
+}
+
+function wechatId(creator) {
+  const value = creator.wechat;
+  if (!value) return "";
+  return typeof value === "string" ? value : (value.id || value.value || "");
+}
+
+function wechatIcon(creator) {
+  const value = creator.wechat;
+  if (value && typeof value === "object" && value.icon) return value.icon;
+  return "";
+}
+
+function brandSvg(name) {
+  const icon = BRAND_ICONS[name];
+  if (!icon) return "";
+  const paths = icon.paths.map((d) => `<path fill="currentColor" d="${escapeHtml(d)}"/>`).join("");
+  return `<svg class="mark" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">${paths}</svg>`;
+}
+
+function marks(icon, fallback) {
+  const names = Array.isArray(icon) ? icon : (icon ? [icon] : []);
+  const found = names.map((name) => brandSvg(name)).filter(Boolean);
+  return found.length ? found.join("") : fallback;
 }
 
 function svg(path) {
@@ -45,12 +73,13 @@ function identity(creator, lang) {
 
 function textChannels(creator, lang) {
   const items = [];
-  if (creator.wechat) {
+  if (wechatId(creator) && !wechatInSupport(creator, lang)) {
     const lead = creator.wechatLead || ["zh"];
     items.push({
       kind: "text",
       label: pick(creator.text?.wechatLabel, lang) || "WeChat",
-      value: creator.wechat,
+      value: wechatId(creator),
+      icon: wechatIcon(creator),
       lead: lead.includes(lang),
     });
   }
@@ -73,6 +102,7 @@ function channels(creator, lang) {
       kind: "link",
       label: item.label,
       url: safeUrl(item.url),
+      icon: item.icon || "",
       lead: Array.isArray(item.lead) && item.lead.includes(lang),
     }))
     .filter((item) => item.url && item.label);
@@ -80,17 +110,73 @@ function channels(creator, lang) {
   return [...all.filter((item) => item.lead), ...all.filter((item) => !item.lead)];
 }
 
-function supportItems(creator) {
-  return (creator.support || [])
-    .map((item) => ({ label: item.label, url: safeUrl(item.url) }))
-    .filter((item) => item.url && item.label);
+function slug(label) {
+  return String(label || "").toLowerCase().replace(/[^a-z0-9]+/g, "");
+}
+
+function supportEntries(creator) {
+  const entries = [];
+  for (const item of creator.support || []) {
+    if (!item.label) continue;
+    const id = item.id || slug(item.label);
+    if (item.url == null || item.url === "") {
+      entries.push({ id, label: item.label, kind: "placeholder", placeholder: item.placeholder || null, icon: item.icon || "" });
+    } else {
+      const url = safeUrl(item.url);
+      if (!url) continue;
+      entries.push({ id, label: item.label, kind: "qr", url, icon: item.icon || id });
+    }
+  }
+  return entries;
+}
+
+function wechatSlot(creator, lang) {
+  const id = wechatId(creator);
+  if (!id) return null;
+  return {
+    id: "wechat",
+    kind: "text",
+    label: pick(creator.text?.wechatLabel, lang) || "WeChat",
+    value: id,
+    icon: wechatIcon(creator),
+  };
+}
+
+function supportSequence(creator, lang) {
+  const entries = supportEntries(creator);
+  const byId = new Map(entries.map((entry) => [entry.id, entry]));
+  const lead = creator.supportLead?.[lang] || [];
+  const out = [];
+  const seen = new Set();
+  for (const id of lead) {
+    if (id === "wechat") {
+      const slot = wechatSlot(creator, lang);
+      if (slot) {
+        out.push(slot);
+        seen.add("wechat");
+      }
+    } else if (byId.has(id) && !seen.has(id)) {
+      out.push(byId.get(id));
+      seen.add(id);
+    }
+  }
+  for (const entry of entries) {
+    if (!seen.has(entry.id)) out.push(entry);
+  }
+  return out;
+}
+
+function wechatInSupport(creator, lang) {
+  return (creator.supportLead?.[lang] || []).includes("wechat");
 }
 
 function channelHtml(item) {
   if (item.kind === "text") {
-    return `<li><span class="pill-link">${ICONS.chat}<span>${escapeHtml(item.label)}</span><span class="id">${escapeHtml(item.value)}</span></span></li>`;
+    const icon = marks(item.icon, ICONS.chat);
+    return `<li><span class="pill-link">${icon}<span>${escapeHtml(item.label)}</span><span class="id">${escapeHtml(item.value)}</span></span></li>`;
   }
-  return `<li><a class="pill-link" href="${escapeHtml(item.url)}" rel="noopener">${ICONS.link}<span>${escapeHtml(item.label)}</span></a></li>`;
+  const icon = marks(item.icon, ICONS.link);
+  return `<li><a class="pill-link" href="${escapeHtml(item.url)}" rel="noopener">${icon}<span>${escapeHtml(item.label)}</span></a></li>`;
 }
 
 function avatarHtml(creator, lang, portraitSrc, eager) {
@@ -99,15 +185,46 @@ function avatarHtml(creator, lang, portraitSrc, eager) {
   return `<span class="avatar"><img src="${escapeHtml(portraitSrc)}" alt="${escapeHtml(alt)}" width="200" height="200"${loading} onerror="this.remove()"><span class="monogram" aria-hidden="true">${escapeHtml(creator.monogram || "NGD")}</span></span>`;
 }
 
-export function creatorBlockHtml(creator, lang, portraitSrc) {
+function tileHtml(slot, lang, pixels) {
+  const icon = marks(slot.icon, "");
+  const row = icon ? `<span class="mark-row">${icon}</span>` : "";
+  if (slot.kind === "text") {
+    return `<li class="qr-tile is-text" data-slot="wechat">${row}<span class="qr-label">${escapeHtml(slot.label)}</span><span class="id">${escapeHtml(slot.value)}</span></li>`;
+  }
+  if (slot.kind === "placeholder") {
+    const label = pick(slot.placeholder, lang) || slot.label;
+    return `<li class="qr-tile is-placeholder" data-slot="${escapeHtml(slot.id)}">${row}<span class="qr-label">${escapeHtml(label)}</span></li>`;
+  }
+  return `<li class="qr-tile" data-slot="${escapeHtml(slot.id)}"><a href="${escapeHtml(slot.url)}" rel="noopener"><span class="qr-label">${icon}<span>${escapeHtml(slot.label)}</span></span>${qrSvg(slot.url, pixels)}<span class="qr-url">${escapeHtml(slot.url)}</span></a></li>`;
+}
+
+function supportHtml(creator, lang, pixels, withNote) {
+  const text = creator.text || {};
+  const slots = supportSequence(creator, lang);
+  if (!slots.length) return "";
+  const note = withNote ? `<p class="support-note">${escapeHtml(pick(text.supportNote, lang))}</p>` : "";
+  return `<div class="creator-support"><p class="kicker">${escapeHtml(pick(text.support, lang))}</p>${note}<ul class="qr-row">${slots.map((slot) => tileHtml(slot, lang, pixels)).join("")}</ul></div>`;
+}
+
+function legalLinks(creator, lang, here) {
+  const text = creator.text || {};
+  const prefix = lang === "hu" ? "" : `${lang}/`;
+  const items = [
+    ["terms", pick(text.terms, lang) || "Terms"],
+    ["privacy", pick(text.privacy, lang) || "Privacy"],
+  ];
+  const links = items.map(([id, label]) => `<a href="${escapeHtml(`${here}${prefix}legal/${id}/index.html`)}">${escapeHtml(label)}</a>`).join("");
+  return `<nav class="legal-links" aria-label="${escapeHtml(pick(text.legalNav, lang) || "Legal")}">${links}</nav>`;
+}
+
+export function creatorBlockHtml(creator, lang, portraitSrc, options = {}) {
+  const here = options.here || "";
   const text = creator.text || {};
   const who = identity(creator, lang);
   const role = pick(text.role, lang);
   const profile = safeUrl(creator.profileSource);
   const profileLabel = pick(text.profile, lang);
   const reach = pick(text.reachability, lang);
-  const note = pick(text.supportNote, lang);
-  const support = supportItems(creator);
   const secondary = who.secondary && who.secondary !== who.primary
     ? `<p class="creator-alt">${escapeHtml(who.secondary)}</p>`
     : "";
@@ -115,9 +232,11 @@ export function creatorBlockHtml(creator, lang, portraitSrc) {
     ? `<p class="creator-profile"><a href="${escapeHtml(profile)}" rel="noopener">${escapeHtml(profileLabel)}</a></p>`
     : "";
   const reachHtml = reach ? `<p class="reach">${escapeHtml(reach)}</p>` : "";
-  const supportHtml = support.length
-    ? `<div class="creator-support"><p class="kicker">${escapeHtml(pick(text.support, lang))}</p><p class="support-note">${escapeHtml(note)}</p><ul class="pill-row">${support.map((item) => `<li><a class="pill-link" href="${escapeHtml(item.url)}" rel="noopener">${ICONS.gift}<span>${escapeHtml(item.label)}</span></a></li>`).join("")}</ul></div>`
-    : "";
+  const linksHtml = `<ul class="pill-row">${channels(creator, lang).map(channelHtml).join("")}</ul>`;
+  const payHtml = supportHtml(creator, lang, 88, true);
+  const side = (creator.supportLead?.[lang] || []).length
+    ? `${payHtml}${linksHtml}${reachHtml}`
+    : `${linksHtml}${payHtml}${reachHtml}`;
   return `<section class="creator-block" id="creator" aria-label="${escapeHtml(pick(text.creator, lang))}">
   <div class="creator-id">
     ${avatarHtml(creator, lang, portraitSrc, false)}
@@ -130,10 +249,9 @@ export function creatorBlockHtml(creator, lang, portraitSrc) {
     </div>
   </div>
   <div class="creator-side">
-    <ul class="pill-row">${channels(creator, lang).map(channelHtml).join("")}</ul>
-    ${supportHtml}
-    ${reachHtml}
+    ${side}
   </div>
+  ${legalLinks(creator, lang, here)}
 </section>`;
 }
 
@@ -142,15 +260,7 @@ export function creatorCardHtml(creator, lang, portraitSrc) {
   const who = identity(creator, lang);
   const role = pick(text.role, lang);
   const title = pick(text.creator, lang);
-  const badges = [];
-  const wechat = pick(text.wechatLabel, lang) || "WeChat";
-  const methods = supportItems(creator).map((item) => item.label);
-  const ordered = (creator.wechatLead || ["zh"]).includes(lang)
-    ? [wechat, ...methods]
-    : [...methods, wechat];
-  for (const label of ordered) {
-    if (label) badges.push(label);
-  }
+  const badges = supportSequence(creator, lang).map((slot) => slot.label);
   const search = [
     title,
     who.primary,
@@ -159,7 +269,8 @@ export function creatorCardHtml(creator, lang, portraitSrc) {
     pick(text.support, lang),
     pick(text.supportNote, lang),
     ...(creator.links || []).map((item) => item.label),
-    creator.wechat,
+    ...(creator.support || []).map((item) => pick(item.placeholder, lang)),
+    wechatId(creator),
     ...badges,
   ].join(" ");
   const secondary = who.secondary && who.secondary !== who.primary
@@ -175,6 +286,7 @@ export function creatorCardHtml(creator, lang, portraitSrc) {
     </div>
   </div>
   <p class="desc">${escapeHtml(role)}</p>
+  ${supportHtml(creator, lang, 72, false)}
   <div class="badges">
     <span class="badge">HU · EN · ZH</span>
     ${badges.map((label) => `<span class="badge">${escapeHtml(label)}</span>`).join("")}

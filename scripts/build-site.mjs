@@ -25,7 +25,7 @@ function syncCreatorFiles(creator) {
   );
   const indexPath = join(root, "checker", "web", "index.html");
   const html = readFileSync(indexPath, "utf8");
-  const block = creatorBlockHtml(creator, "en", "./creator/gabor-daniel-nagy.jpg");
+  const block = creatorBlockHtml(creator, "en", "./creator/gabor-daniel-nagy.jpg", { here: "../../" });
   if (!html.includes("<!-- creator:begin -->") || !html.includes("<!-- creator:end -->")) {
     throw new Error("checker/web/index.html is missing creator mount markers");
   }
@@ -167,7 +167,8 @@ function inlineHtml(text) {
     if (token[0] === "text") return escapeHtml(token[1]);
     if (token[0] === "bold") return `<strong>${escapeHtml(token[1])}</strong>`;
     if (token[0] === "code") return `<code>${escapeHtml(token[1])}</code>`;
-    return `<a href="${escapeHtml(token[2])}">${escapeHtml(token[1])}</a>`;
+    const rel = /^https?:\/\//.test(token[2]) ? ` rel="noopener"` : "";
+    return `<a href="${escapeHtml(token[2])}"${rel}>${escapeHtml(token[1])}</a>`;
   }).join("");
 }
 
@@ -377,10 +378,11 @@ try {
 </script>`;
 }
 
-function langSwitch(current, here, slug) {
+function langSwitch(current, here, slug, legalId) {
   const links = LANGS.map((lang) => {
     let path;
-    if (!slug) path = lang.id === "hu" ? `${here}index.html` : `${here}${lang.home}index.html`;
+    if (legalId) path = lang.id === "hu" ? `${here}legal/${legalId}/index.html` : `${here}${lang.home}legal/${legalId}/index.html`;
+    else if (!slug) path = lang.id === "hu" ? `${here}index.html` : `${here}${lang.home}index.html`;
     else if (lang.id === "hu") path = `${here}read/${slug}/index.html`;
     else path = `${here}${lang.home}read/${slug}/index.html`;
     const currentAttr = lang.id === current ? ` aria-current="page"` : "";
@@ -389,11 +391,11 @@ function langSwitch(current, here, slug) {
   return `<nav class="seg" aria-label="Language">${links.join("")}</nav>`;
 }
 
-function shell({ lang, title, body, here, slug, footNote }) {
+function shell({ lang, title, body, here, slug, legalId, footNote }) {
   const ui = UI[lang];
   const home = lang === "hu" ? `${here}index.html` : `${here}${LANGS.find((item) => item.id === lang).home}index.html`;
   if (!creatorData) throw new Error("creator.json was not loaded");
-  const block = creatorBlockHtml(creatorData, lang, `${here}checker/web/creator/gabor-daniel-nagy.jpg`);
+  const block = creatorBlockHtml(creatorData, lang, `${here}checker/web/creator/gabor-daniel-nagy.jpg`, { here });
   const legal = footNote ? `<div class="wrap legal">${footNote}</div>` : "";
   return `<!DOCTYPE html>
 <html lang="${LANGS.find((item) => item.id === lang).html}" data-theme="light">
@@ -410,7 +412,7 @@ ${themeBoot()}
   <div class="wrap bar-inner">
     <a class="brand" href="${home}"><small>${escapeHtml(ui.kicker)}</small>${escapeHtml(ui.brand)}</a>
     <div class="bar-actions">
-      ${langSwitch(lang, here, slug)}
+      ${langSwitch(lang, here, slug, legalId)}
       <button type="button" class="icon-btn" id="theme-toggle" data-label="${escapeHtml(ui.theme)}" aria-pressed="false">Aa</button>
     </div>
   </div>
@@ -520,24 +522,45 @@ function downloadsPage(lang, homeHref, exportPrefix, description) {
   return shell({ lang, title: ui.downloads, body, here: exportPrefix, slug: "downloads" });
 }
 
+function legalPage(lang, id, markdown) {
+  const here = lang === "hu" ? "../../" : "../../../";
+  const home = lang === "hu" ? `${here}index.html` : `${here}${lang}/index.html`;
+  const blocks = parseBlocks(markdown);
+  const titleBlock = blocks.find((block) => block.type === "heading" && block.level === 1);
+  const body = `<main id="content" class="wrap article legal-doc">
+    <article class="prose">
+      <p class="crumbs"><a href="${home}">${escapeHtml(UI[lang].home)}</a></p>
+      ${blocksToHtml(blocks)}
+    </article>
+  </main>`;
+  return shell({
+    lang,
+    title: titleBlock ? plain(titleBlock.text) : id,
+    body,
+    here,
+    legalId: id,
+  });
+}
+
 function write(path, contents) {
   mkdirSync(dirname(path), { recursive: true });
   writeFileSync(path, contents);
 }
 
-function build() {
+function build(options = {}) {
+  const out = options.siteDir || site;
   creatorData = loadCreator();
   for (const lang of LANGS) UI[lang.id].cats.creator = creatorData.text.creator[lang.id];
-  syncCreatorFiles(creatorData);
-  rmSync(site, { recursive: true, force: true });
-  mkdirSync(join(site, "assets"), { recursive: true });
-  cpSync(join(assetDir, "catalog.css"), join(site, "assets", "catalog.css"));
-  cpSync(join(root, "checker", "web", "creator.css"), join(site, "assets", "creator.css"));
-  cpSync(join(assetDir, "catalog.js"), join(site, "assets", "catalog.js"));
-  cpSync(join(assetDir, "theme.js"), join(site, "assets", "theme.js"));
-  cpSync(join(root, "exports"), join(site, "exports"), { recursive: true });
-  cpSync(join(root, "checker", "web"), join(site, "checker", "web"), { recursive: true });
-  cpSync(join(root, "checker", "engine"), join(site, "checker", "engine"), { recursive: true });
+  if (options.syncChecker !== false) syncCreatorFiles(creatorData);
+  rmSync(out, { recursive: true, force: true });
+  mkdirSync(join(out, "assets"), { recursive: true });
+  cpSync(join(assetDir, "catalog.css"), join(out, "assets", "catalog.css"));
+  cpSync(join(root, "checker", "web", "creator.css"), join(out, "assets", "creator.css"));
+  cpSync(join(assetDir, "catalog.js"), join(out, "assets", "catalog.js"));
+  cpSync(join(assetDir, "theme.js"), join(out, "assets", "theme.js"));
+  cpSync(join(root, "exports"), join(out, "exports"), { recursive: true });
+  cpSync(join(root, "checker", "web"), join(out, "checker", "web"), { recursive: true });
+  cpSync(join(root, "checker", "engine"), join(out, "checker", "engine"), { recursive: true });
 
   const guides = LANGS.map((lang) => {
     const parsed = splitGuide(readFileSync(join(root, lang.file), "utf8"));
@@ -551,7 +574,7 @@ function build() {
 
   for (const guide of guides) {
     const lang = guide.lang.id;
-    const homeDir = lang === "hu" ? site : join(site, lang);
+    const homeDir = lang === "hu" ? out : join(out, lang);
     const readPrefix = lang === "hu" ? "read/" : "";
     const homeHref = lang === "hu" ? "../../index.html" : "../../../" + guide.lang.home + "index.html";
     const exportPrefix = lang === "hu" ? "../../" : "../../../";
@@ -593,6 +616,11 @@ function build() {
       join(homeDir, "read", "downloads", "index.html"),
       downloadsPage(lang, lang === "hu" ? "../../index.html" : `../../../${guide.lang.home}index.html`, exportPrefix, bits.meta.find((line) => /2026/.test(line)) || bits.title),
     );
+    for (const id of ["terms", "privacy"]) {
+      const markdown = readFileSync(join(root, "docs", "legal", lang, `${id}.md`), "utf8");
+      const dir = lang === "hu" ? join(out, "legal", id) : join(out, lang, "legal", id);
+      write(join(dir, "index.html"), legalPage(lang, id, markdown));
+    }
   }
   console.log(`catalog ${guides[0].items.length} sections × ${LANGS.length} languages`);
 }

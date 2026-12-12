@@ -184,7 +184,7 @@ test("docx, pptx, and pdf text are extracted and scanned", async () => {
 
 test("the web app does not call the network", () => {
   const web = join(here, "..", "web");
-  const sources = ["app.mjs", "index.html", "styles.css", "creator-view.mjs", "creator-data.js", "creator.css"].map((name) => readFileSync(join(web, name), "utf8")).join("\n");
+  const sources = ["app.mjs", "index.html", "styles.css", "creator-view.mjs", "creator-data.js", "creator.css", "qr.mjs", "brand-icons.mjs"].map((name) => readFileSync(join(web, name), "utf8")).join("\n");
   const engine = readFileSync(join(here, "..", "engine", "core.mjs"), "utf8");
   for (const source of [sources, engine]) {
     assert.equal(/\bfetch\s*\(/.test(source), false);
