@@ -4,7 +4,7 @@
 **Változat dátuma:** 2026. december 12.  
 **A források utolsó ellenőrzése:** 2026. december 12.
 
-Ez gyakorlati útmutató azoknak, akik olyan kurzust, tanulmányt, adatcsomagot, weboldalt vagy szoftvert írnak, amelyet a szárazföldi Kínában megnyithatnak, kínai partnerrel együtt használnak, kínaira fordítanak, vagy kínai platformra tesznek. Nem egyetlen termékről szól. Nem jogi tanács. A Kínai Népköztársaság jogában jártas ügyvédnek kell ezeket a jogforrásokat egy valós terjesztési tervre alkalmaznia.
+Ez gyakorlati útmutató azoknak, akik olyan kurzust, tanulmányt, adatcsomagot, weboldalt vagy szoftvert írnak, amelyet a szárazföldi Kínában megnyithatnak, kínai partnerrel használnak, kínaira fordítanak, vagy kínai platformra tesznek. Nem egyetlen termékről szól. Nem jogi tanács. A Kínai Népköztársaság jogában jártas ügyvédnek kell ezeket a jogforrásokat egy valós terjesztési tervre alkalmaznia.
 
 A piszkozat elkészítésében mesterséges intelligencia segített, a szerző átnézte és véglegesítette.
 
@@ -12,11 +12,11 @@ A piszkozat elkészítésében mesterséges intelligencia segített, a szerző �
 
 Három címke jár végig a szövegen, és ugyanezt a hármat használja az ellenőrző.
 
-**Szabály.** Egy szöveget állami szerv közzétett, és a megadott napon hatályos. A mondat azt írja le, amit ez a szöveg mond. Nem jelenti azt, hogy az Ön fájlja megsérti. A hatály a lényeg: ezeknek az eszközöknek a jó része a szárazföldi nyilvánosságnak nyújtott szolgáltatásra, egy térképre vagy egy üzleti tevékenységre vonatkozik, nem egy Szegeden az asztalon fekvő PDF-re.
+**Szabály.** A szöveget állami szerv tette közzé, és a megadott napon hatályos. A mondat azt írja le, amit ez a szöveg mond. Nem jelenti azt, hogy az Ön fájlja megsérti. A hatály a lényeg: ezeknek a jogforrásoknak a jó része a szárazföldi nyilvánosságnak nyújtott szolgáltatásra, egy térképre vagy egy üzleti tevékenységre vonatkozik, nem egy Szegeden az asztalon fekvő PDF-re.
 
-**Mérés.** Állítás arról, hogy egy kiszolgáló válaszol-e a szárazföldi Kínából, vagy hogy egy szolgáltató felsorolja-e a szárazföldi Kínát a támogatott régiók között. A mérések mozognak. A dátum annak az oldalnak a dátuma, amelyet itt használtunk.
+**Mérés.** Állítás arról, hogy egy kiszolgáló válaszol-e a szárazföldi Kínából, vagy hogy egy szolgáltató felsorolja-e a szárazföldi Kínát a támogatott régiók között. A mérések változnak. A dátum annak az oldalnak a dátuma, amelyet itt használtunk.
 
-**Értelmezés.** Ítélet arról, hogyan olvashat egy passzust egy platform moderátora, egy egyetemi oktatási iroda vagy a partner szerkesztője. Nem állítás arról, hogy a passzus jogellenes. Ahol az útmutató bizonytalan, megmondja.
+**Értelmezés.** Ítélet arról, hogyan olvashat egy szövegrészt egy platform moderátora, egy egyetemi oktatási iroda vagy a partner szerkesztője. Nem állítás arról, hogy a szövegrész jogellenes. Ahol az útmutató bizonytalan, megmondja.
 
 A projekt nevében a „Kína-álló” csak ennyit jelent: csökkenteni az elkerülhető politikai, szabályozási és elérhetőségi gondokat, mielőtt az anyagot olyasvalakinek adjuk, aki a szárazföldi Kínában használja. Nem garancia, és nem ok arra, hogy kiüresítsünk egy tudományos érvet, amelyet valójában nem ott terjesztünk.
 
@@ -62,7 +62,7 @@ A generatív mesterségesintelligencia-szolgáltatások igazgatásának ideiglen
 
 A 2. cikk az intézkedést arra alkalmazza, ha generatív mesterséges intelligenciával a szárazföldi nyilvánosságnak szöveget, képet, hangot, videót vagy más tartalmat állítanak elő. Ugyanez a cikk kimondja, hogy nem alkalmazandó, ha szakmai szervezetek, vállalkozások, oktatási és kutatási intézmények és hasonlók a technológiát kutatják, fejlesztik és használják, de generatív szolgáltatást ennek a nyilvánosságnak nem nyújtottak. A 22. cikk hozzáteszi, hogy szolgáltató az is, aki programozható felületen kínálja a szolgáltatást. A 17. cikk a közvélemény-tulajdonságú vagy társadalmi mozgósításra képes szolgáltatásokat biztonsági értékelésre és az algoritmus-nyilvántartási szabályokra küldi. A 20. cikk szerint, ha egy külföldről nyújtott szolgáltatás nem felel meg, az állami internetes hatóság felkéri az intézményeket a szükséges technikai és egyéb intézkedésekre.
 
-A 4. cikk a tartalmi rendelkezés. A generatív szolgáltatás nyújtásának és használatának tartania kell a szocialista alapértékeket, és nem állíthat elő olyan tartalmat, amely az államhatalom megdöntésére vagy a szocialista rendszer megdöntésére uszít, veszélyezteti a nemzetbiztonságot és az állami érdekeket vagy sérti az állami képet, az ország szétszakítására vagy a nemzeti egység és a társadalmi stabilitás aláásására uszít, terrorizmust vagy szélsőségességet népszerűsít, etnikai gyűlöletet vagy megkülönböztetést népszerűsít, vagy erőszakot, obszcenitást vagy hamis és káros információt népszerűsít, más, jogszabályban tiltott tartalom mellett. Ezek a kötelezettségek a lefedett szolgáltatás nyújtóira és használóira ülnek. Nem egy statikus jegyzet tiltott szavainak általános mutatója.
+A 4. cikk a tartalmi rendelkezés. A generatív szolgáltatás nyújtásának és használatának tartania kell a szocialista alapértékeket, és nem állíthat elő olyan tartalmat, amely az államhatalom megdöntésére vagy a szocialista rendszer megdöntésére uszít, veszélyezteti a nemzetbiztonságot és az állami érdekeket vagy sérti az állami képet, az ország szétszakítására vagy a nemzeti egység és a társadalmi stabilitás aláásására uszít, terrorizmust vagy szélsőségességet népszerűsít, etnikai gyűlöletet vagy megkülönböztetést népszerűsít, vagy erőszakot, obszcenitást vagy hamis és káros információt népszerűsít, más, jogszabályban tiltott tartalom mellett. Ezek a kötelezettségek a lefedett szolgáltatás nyújtóit és használóit terhelik. Nem egy statikus jegyzet tiltott szavainak általános mutatója.
 
 Az az oktatási build, amely soha nem hív modellt, a 2. cikken kívül van. Az a build, amely futás közben modellt hív kínai hallgatóknak, más tárgy, és a 2. cikk kutatási kivételét a szolgáltatás ténye szerint kell olvasni, nem a címlapon álló „oktatás” szó szerint.
 

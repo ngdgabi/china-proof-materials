@@ -518,10 +518,16 @@ function catalogPage(lang, guide, items, extra) {
   const bits = prefaceBits(guide.preface);
   const here = lang === "hu" ? "" : "../";
   const visuals = homeVisuals(lang, here);
-  const cards = [...items, ...extra].map((item) => {
+  const cards = [];
+  let lastCat = "creator";
+  for (const item of [...items, ...extra]) {
+    if (item.cat !== lastCat) {
+      cards.push(`<h2 class="section-head" data-section="${escapeHtml(item.cat)}">${escapeHtml(ui.cats[item.cat])}</h2>`);
+      lastCat = item.cat;
+    }
     const formats = item.formats.join(",");
     const href = item.href;
-    return `<article class="card" data-item data-cat="${item.cat}" data-formats="${formats}" data-search="${escapeHtml(`${item.title} ${item.description} ${ui.cats[item.cat]}`)}">
+    cards.push(`<article class="card" data-item data-cat="${item.cat}" data-formats="${formats}" data-search="${escapeHtml(`${item.title} ${item.description} ${ui.cats[item.cat]}`)}">
       ${cardFigure(item.id, lang, here, href)}
       <p class="kicker">${escapeHtml(ui.cats[item.cat])}</p>
       <h2><a href="${href}">${escapeHtml(item.title)}</a></h2>
@@ -530,8 +536,9 @@ function catalogPage(lang, guide, items, extra) {
         ${item.formats.map((format) => `<span class="badge">${escapeHtml(format.toUpperCase())}</span>`).join("")}
         <span class="badge">HU · EN · ZH</span>
       </div>
-    </article>`;
-  }).join("\n");
+    </article>`);
+  }
+  const cardHtml = cards.join("\n");
   const lead = creatorCardHtml(creatorData, lang, `${here}checker/web/creator/gabor-daniel-nagy-instagram-512.webp`);
   const catButtons = ["all", ...new Set(["creator", ...items.map((item) => item.cat), ...extra.map((item) => item.cat)])].map((cat) => {
     const label = cat === "all" ? ui.all : ui.cats[cat];
@@ -562,8 +569,9 @@ function catalogPage(lang, guide, items, extra) {
   </div>
   <div class="wrap">${visuals.stripHtml}</div>
   <div class="wrap grid" data-catalog>
+    <h2 class="section-head" data-section="creator">${escapeHtml(ui.cats.creator)}</h2>
     ${lead}
-    ${cards}
+    ${cardHtml}
   </div>
   <p class="wrap empty" id="catalog-empty" hidden>${escapeHtml(ui.empty)}</p>
   <div class="wrap">${visuals.credits}</div>
@@ -661,6 +669,8 @@ function build(options = {}) {
   rmSync(out, { recursive: true, force: true });
   mkdirSync(join(out, "assets"), { recursive: true });
   cpSync(join(assetDir, "catalog.css"), join(out, "assets", "catalog.css"));
+  cpSync(join(assetDir, "fonts.css"), join(out, "assets", "fonts.css"));
+  cpSync(join(root, "assets", "fonts"), join(out, "assets", "fonts"), { recursive: true });
   cpSync(join(root, "checker", "web", "creator.css"), join(out, "assets", "creator.css"));
   cpSync(join(assetDir, "catalog.js"), join(out, "assets", "catalog.js"));
   cpSync(join(assetDir, "theme.js"), join(out, "assets", "theme.js"));

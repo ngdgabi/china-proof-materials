@@ -4,6 +4,7 @@
   const search = document.getElementById("catalog-search");
   const empty = document.getElementById("catalog-empty");
   const cards = [...root.querySelectorAll("[data-item]")];
+  const heads = [...root.querySelectorAll("[data-section]")];
   const state = { q: "", cat: "all", format: "all" };
 
   function show() {
@@ -18,6 +19,10 @@
       const on = catOk && formatOk && qOk;
       card.hidden = !on;
       if (on) visible += 1;
+    }
+    for (const head of heads) {
+      const cat = head.dataset.section;
+      head.hidden = !cards.some((card) => !card.hidden && card.dataset.cat === cat);
     }
     if (empty) empty.hidden = visible !== 0;
   }

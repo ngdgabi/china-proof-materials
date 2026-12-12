@@ -102,12 +102,12 @@
         "en": "2.2 Labeling of AI-generated and synthetic content",
         "zh": "2.2 人工智能生成合成内容的标识"
       },
-      "image": "illus_s2-2.webp",
-      "image2x": "illus_s2-2@2x.webp",
+      "image": "illus_s2-8.webp",
+      "image2x": "illus_s2-8@2x.webp",
       "alt": {
-        "hu": "Üres papírlap egy egyszerű piros négyzetes pecséttel, mellette ecset",
-        "en": "A blank sheet of paper with one plain red square seal, beside a brush pen",
-        "zh": "一张空白纸，角上有一枚素净的红色方印，旁边有一支毛笔"
+        "hu": "Kis pavilon ívelt tetővel, mellette üres kötött könyv",
+        "en": "A small pavilion with a curved roof beside a blank bound book",
+        "zh": "一座带弧形屋顶的小亭，旁边有一本空白的线装书"
       }
     },
     {
@@ -198,12 +198,12 @@
         "en": "2.8 Filing, and where a site is hosted",
         "zh": "2.8 备案，以及网站放在哪里"
       },
-      "image": "illus_s2-8.webp",
-      "image2x": "illus_s2-8@2x.webp",
+      "image": "illus_s2-2.webp",
+      "image2x": "illus_s2-2@2x.webp",
       "alt": {
-        "hu": "Kis pavilon ívelt tetővel, mellette üres kötött könyv",
-        "en": "A small pavilion with a curved roof beside a blank bound book",
-        "zh": "一座带弧形屋顶的小亭，旁边有一本空白的线装书"
+        "hu": "Üres papírlap egy egyszerű piros négyzetes pecséttel, mellette ecset",
+        "en": "A blank sheet of paper with one plain red square seal, beside a brush pen",
+        "zh": "一张空白纸，角上有一枚素净的红色方印，旁边有一支毛笔"
       }
     },
     {
@@ -310,12 +310,12 @@
         "en": "3.5 Anti-state wording, and “exit”",
         "zh": "3.5 法律点名的危害政权表述，以及“退出”"
       },
-      "image": "illus_s3-5.webp",
-      "image2x": "illus_s3-5@2x.webp",
+      "image": "illus_downloads.webp",
+      "image2x": "illus_downloads@2x.webp",
       "alt": {
-        "hu": "Kanyargó ösvény, amely a ködös tusrajzú hegyek felé vezet, az elején egy kis lámpással",
-        "en": "A winding path leading into misty ink mountains, with a small lantern at its start",
-        "zh": "一条蜿蜒的小径通向薄雾中的水墨山峦，起点处有一盏小灯笼"
+        "hu": "Papírtekercs lefelé mutató nyíllal egy dokumentumdoboz fölött",
+        "en": "A paper scroll with a downward arrow above a document box",
+        "zh": "卷轴上方的向下箭头与文件盒"
       }
     },
     {
@@ -502,12 +502,12 @@
         "en": "Downloads",
         "zh": "下载"
       },
-      "image": "illus_downloads.webp",
-      "image2x": "illus_downloads@2x.webp",
+      "image": "illus_s3-5.webp",
+      "image2x": "illus_s3-5@2x.webp",
       "alt": {
-        "hu": "Papírtekercs lefelé mutató nyíllal egy dokumentumdoboz fölött",
-        "en": "A paper scroll with a downward arrow above a document box",
-        "zh": "卷轴上方的向下箭头与文件盒"
+        "hu": "Kanyargó ösvény, amely a ködös tusrajzú hegyek felé vezet, az elején egy kis lámpással",
+        "en": "A winding path leading into misty ink mountains, with a small lantern at its start",
+        "zh": "一条蜿蜒的小径通向薄雾中的水墨山峦，起点处有一盏小灯笼"
       }
     }
   ],
