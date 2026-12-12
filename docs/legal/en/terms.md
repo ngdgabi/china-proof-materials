@@ -26,7 +26,7 @@ The repository has no licence file. Its package.json says “SEE README”, and 
 
 ## Voluntary support
 
-A voluntary contribution can be sent with PayPal or Revolut. Alipay, or a card payment through Stripe, is not offered yet. A contribution does not buy any service or any content on this site. It is not refundable, except where the law requires a refund. If the operator invoices a service, that service is a separate agreement, not these terms.
+A voluntary contribution can be sent with PayPal or Revolut. A card payment can be sent through Stripe in EUR, USD, or CNY. The payer chooses the amount. That payment is an invoiced purchase of educational and research materials and consulting. Alipay will appear at checkout once Stripe approves it. A voluntary contribution does not buy any service or any content on this site. It is not refundable, except where the law requires a refund. The invoiced purchase is a separate agreement, not these terms.
 
 ## Law and language
 

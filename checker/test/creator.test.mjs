@@ -85,26 +85,43 @@ function qrPayloads(html) {
 
 test("support QR codes encode the PayPal and Revolut URLs", () => {
   const expected = ["https://paypal.me/ngd123", "https://revolut.me/ngd123"];
+  const stripe = [
+    "https://buy.stripe.com/3cI7sM869gtc0pp7jC3ks01",
+    "https://buy.stripe.com/5kQaEYbilel4fkj9rK3ks02",
+    "https://buy.stripe.com/9B614ofyB5OyegfcDW3ks03",
+  ];
   for (const lang of ["hu", "en", "zh"]) {
-    assert.deepEqual(qrPayloads(creatorBlockHtml(creator, lang, "p.jpg")), expected);
+    const html = creatorBlockHtml(creator, lang, "p.jpg");
+    assert.deepEqual(qrPayloads(html), expected);
     assert.deepEqual(qrPayloads(creatorCardHtml(creator, lang, "p.jpg")), expected);
-    const placeholder = creatorBlockHtml(creator, lang, "p.jpg").match(/data-slot="alipay"[\s\S]*?<\/li>/)[0];
-    assert.equal(placeholder.includes('class="qr"'), false);
-    assert.match(placeholder, /class="mark"/);
-    assert.ok(placeholder.includes(creator.support.find((item) => item.id === "alipay").placeholder[lang]));
+    for (const url of stripe) {
+      assert.ok(html.includes(`href="${url}"`), `${lang} ${url}`);
+      assert.equal(html.includes(`>${url}<`), false);
+    }
+    assert.equal(html.includes("hamarosan"), false);
+    assert.equal(html.includes("coming soon"), false);
+    assert.equal(html.includes("即将推出"), false);
+    assert.equal(/bitcoin|crypto/i.test(html), false);
   }
   const zh = creatorBlockHtml(creator, "zh", "p.jpg");
-  const alipay = zh.indexOf('data-slot="alipay"');
-  const wechat = zh.indexOf('data-slot="wechat"');
-  const paypal = zh.indexOf('data-slot="paypal"');
-  assert.ok(alipay !== -1 && alipay < wechat && wechat < paypal);
+  const hu = creatorBlockHtml(creator, "hu", "p.jpg");
+  const en = creatorBlockHtml(creator, "en", "p.jpg");
+  assert.ok(zh.indexOf('data-slot="stripe-cny"') < zh.indexOf('data-slot="stripe-eur"'));
+  assert.ok(zh.indexOf('data-slot="stripe-eur"') < zh.indexOf('data-slot="stripe-usd"'));
+  assert.ok(zh.indexOf('data-slot="stripe-cny"') < zh.indexOf('data-slot="wechat"'));
+  assert.ok(hu.indexOf('data-slot="paypal"') < hu.indexOf('data-slot="stripe-eur"'));
+  assert.ok(hu.indexOf('data-slot="stripe-eur"') < hu.indexOf('data-slot="stripe-cny"'));
+  assert.match(hu, /te választod/);
+  assert.match(hu, /Az Alipay a Stripe jóváhagyása után jelenik meg a fizetőoldalon/);
+  assert.match(en, /Alipay will appear at checkout once Stripe approves it/);
+  assert.match(zh, /支付宝将在 Stripe 批准后显示在付款页面/);
+  assert.match(en, /invoiced purchase of educational and research materials and consulting/);
   const opened = {
     ...creator,
-    support: creator.support.map((item) => (item.id === "alipay" ? { ...item, url: "https://example.com/alipay" } : item)),
+    support: [...creator.support, { id: "later", label: "Later", url: "https://example.com/alipay", icon: "alipay" }],
   };
   const payloads = qrPayloads(creatorBlockHtml(opened, "hu", "p.jpg"));
   assert.ok(payloads.includes("https://example.com/alipay"));
-  assert.equal(creatorBlockHtml(opened, "hu", "p.jpg").includes("hamarosan"), false);
 });
 
 test("brand marks come from the icon field and stay inline", () => {

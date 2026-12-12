@@ -7,7 +7,7 @@
   "profileSource": "https://arts.u-szeged.hu/vallastudomany/munkatarsak/dr-habil-nagy-gabor",
   "wechat": { "id": "sorkantir", "icon": "wechat" },
   "wechatLead": ["zh"],
-  "supportLead": { "zh": ["alipay", "wechat"] },
+  "supportLead": { "zh": ["stripe-cny", "stripe-eur", "stripe-usd", "wechat"] },
   "links": [
     { "label": "Academia.edu", "url": "https://u-szeged.academia.edu/G%C3%A1borD%C3%A1nielNagy", "icon": "academia" },
     { "label": "LinkedIn", "url": "https://hu.linkedin.com/in/gabor-daniel-nagy-41669088", "icon": "linkedin" },
@@ -20,15 +20,25 @@
     { "id": "paypal", "label": "PayPal", "url": "https://paypal.me/ngd123", "icon": "paypal" },
     { "id": "revolut", "label": "Revolut", "url": "https://revolut.me/ngd123", "icon": "revolut" },
     {
-      "id": "alipay",
-      "label": "Alipay",
-      "url": null,
-      "icon": ["alipay", "stripe"],
-      "placeholder": {
-        "hu": "Alipay / kártya (Stripe) – hamarosan",
-        "en": "Alipay / card (Stripe) – coming soon",
-        "zh": "支付宝 / 银行卡（Stripe）——即将推出"
-      }
+      "id": "stripe-eur",
+      "label": { "hu": "Kártya / Alipay · EUR", "en": "Card / Alipay · EUR", "zh": "银行卡 / 支付宝 · 欧元" },
+      "url": "https://buy.stripe.com/3cI7sM869gtc0pp7jC3ks01",
+      "icon": ["stripe", "alipay"],
+      "button": true
+    },
+    {
+      "id": "stripe-usd",
+      "label": { "hu": "Kártya / Alipay · USD", "en": "Card / Alipay · USD", "zh": "银行卡 / 支付宝 · 美元" },
+      "url": "https://buy.stripe.com/5kQaEYbilel4fkj9rK3ks02",
+      "icon": ["stripe", "alipay"],
+      "button": true
+    },
+    {
+      "id": "stripe-cny",
+      "label": { "hu": "Kártya / Alipay · CNY", "en": "Card / Alipay · CNY", "zh": "银行卡 / 支付宝 · 人民币" },
+      "url": "https://buy.stripe.com/9B614ofyB5OyegfcDW3ks03",
+      "icon": ["stripe", "alipay"],
+      "button": true
     }
   ],
   "text": {
@@ -43,6 +53,16 @@
       "hu": "Ha hasznosnak találod az anyagot, önkéntes támogatással segítheted a fejlesztését.",
       "en": "If you find the material useful, a voluntary contribution can help its development.",
       "zh": "如果这些材料对您有用，自愿的支持可以帮助继续完善。"
+    },
+    "purchaseNote": {
+      "hu": "Kártyával vagy Alipay-jal fizethetsz a Stripe-on, az összeget te választod. Ez oktatási és kutatási anyagok és tanácsadás számlás vásárlása.",
+      "en": "You can pay by card or Alipay on Stripe, and you choose the amount. This is an invoiced purchase of educational and research materials and consulting.",
+      "zh": "可在 Stripe 使用银行卡或支付宝付款，金额由付款人选择。这是教学与研究材料及咨询的开票购买。"
+    },
+    "alipayNote": {
+      "hu": "Az Alipay a Stripe jóváhagyása után jelenik meg a fizetőoldalon.",
+      "en": "Alipay will appear at checkout once Stripe approves it.",
+      "zh": "支付宝将在 Stripe 批准后显示在付款页面。"
     },
     "profile": { "hu": "Egyetemi profil", "en": "University profile", "zh": "大学人员页面" },
     "wechatLabel": { "hu": "WeChat", "en": "WeChat", "zh": "微信" },

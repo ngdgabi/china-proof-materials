@@ -26,7 +26,7 @@ A tárolóban nincs licencfájl. A package.json a README-re utal („SEE README�
 
 ## Önkéntes támogatás
 
-PayPalon és Revoluton önkéntes hozzájárulás küldhető. Az Alipay, illetve a bankkártya Stripe-on keresztül még nem érhető el. A hozzájárulás nem vásárol sem szolgáltatást, sem tartalmat ezen az oldalon. Nem jár vissza, kivéve ahol a jogszabály visszatérítést ír elő. Ha az üzemeltető egy szolgáltatást kiszámláz, az a szolgáltatás külön megállapodás, nem ezek a feltételek.
+PayPalon és Revoluton önkéntes hozzájárulás küldhető. Bankkártyás fizetés Stripe-on keresztül küldhető, euróban, amerikai dollárban vagy kínai jüanban. Az összeget a fizető választja. Ez a fizetés oktatási és kutatási anyagok, valamint tanácsadás számlás vásárlása. Az Alipay a Stripe jóváhagyása után jelenik meg a fizetőoldalon. A hozzájárulás nem vásárol sem szolgáltatást, sem tartalmat ezen az oldalon. Nem jár vissza, kivéve ahol a jogszabály visszatérítést ír elő. A számlás vásárlás külön megállapodás, nem ezek a feltételek.
 
 ## Jog és nyelv
 

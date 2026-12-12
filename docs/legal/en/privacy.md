@@ -22,11 +22,11 @@ GitHub Pages may log a visitor’s IP address for security. That processing is G
 
 ## Voluntary support
 
-A voluntary contribution can be sent with PayPal or Revolut. Alipay, or a card payment through Stripe, is not offered yet. Those providers are independent controllers under their own notices: [PayPal](https://www.paypal.com/legalhub/privacy-full), [Revolut](https://www.revolut.com/privacy-policy/), [Stripe](https://stripe.com/privacy). If an Alipay route is opened later, Alipay’s own notice applies to it.
+A voluntary contribution can be sent with PayPal or Revolut. A card payment can be sent through Stripe. Alipay will appear at checkout once Stripe approves it. Those providers are independent controllers under their own notices: [PayPal](https://www.paypal.com/legalhub/privacy-full), [Revolut](https://www.revolut.com/privacy-policy/), [Stripe](https://stripe.com/privacy). When Alipay is shown at checkout, Alipay’s own notice applies to that method.
 
 The operator receives only what the provider shares: name, email address, amount, and message, for the accounts. Under section 169 of Act C of 2000 on Accounting (Szt. 169. §), an accounting document is kept for 8 years. Where that duty applies, the right to erasure does not delete the document before the end of that period.
 
-A contribution is voluntary. It does not buy a service or content. It is not refundable, except where the law requires a refund. An invoiced service is a separate agreement.
+A contribution is voluntary. It does not buy a service or content, and it is not refundable, except where the law requires a refund. A payment through Stripe is an invoiced purchase of educational and research materials and consulting, and the payer chooses the amount. That purchase is a separate agreement.
 
 Some payment pages may not open from mainland China. That is about access, not a judgement of the providers.
 

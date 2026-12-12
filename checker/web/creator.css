@@ -182,7 +182,25 @@ a.pill-link:hover { border-color: var(--accent); color: var(--ink); }
 .qr-tile.is-text { border-style: solid; color: var(--ink); }
 .qr-tile.is-text .id { font-family: var(--mono); font-size: 0.82rem; }
 
-.creator-card .creator-support { margin-top: 0.45rem; }
+.qr-tile.is-link {
+  width: auto;
+  flex: 0 1 auto;
+  max-width: 16rem;
+  align-self: flex-start;
+}
+.qr-tile.is-link a {
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.45rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 0.7rem 0.8rem;
+  background: var(--elev);
+  min-height: 2.75rem;
+}
+.qr-tile.is-link a:hover { border-color: var(--accent); }
+.creator-card .qr-tile.is-link { width: 100%; max-width: none; flex-basis: 100%; }
 .creator-card .qr-tile { width: calc(50% - 0.4rem); }
 .creator-card .qr-tile.is-placeholder,
 .creator-card .qr-tile.is-text { width: 100%; max-width: none; flex-basis: 100%; }
@@ -200,6 +218,7 @@ a.pill-link:hover { border-color: var(--accent); color: var(--ink); }
 .legal { margin-top: 0.95rem; }
 .legal p { margin: 0.15rem 0; }
 
+.qr-tile a:focus-visible,
 .pill-link:focus-visible,
 .creator-profile a:focus-visible {
   outline: 2px solid var(--accent);
