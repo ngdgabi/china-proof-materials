@@ -66,4 +66,6 @@ https://ngdgabi.github.io/china-proof-materials/
 
 A munkafolyamat a `github-pages` környezettel kér telepítést. A cím azután válaszol, hogy ez a feladat a `main` ágon lefutott.
 
+A nyitóoldalon készítő-kártya van, és minden katalógusoldal, valamint az ellenőrző ugyanazt a láblécet kapja. Mindkettő a `creator.json` fájlt olvassa. Új önkéntes támogatási mód: egy új objektum a `support` tömbben (`label`, `url`, opcionális `icon`). A `null` url helykitöltő csempe; ha később url kerül bele, a build elkészíti a QR-kódot. Az `icon` a `checker/web/brand-icons.mjs` egy kulcsa (lásd `THIRD_PARTY_LOGOS.md`). Új profilhivatkozás: egy objektum a `links` tömbben. Szöveges azonosító a `textIds` tömbbe tehető (`label`, `value`, opcionális `lead`). A portré: `checker/web/creator/gabor-daniel-nagy-instagram-512.webp`. Az ÁSZF és az adatvédelmi nyilatkozat: `docs/legal/{hu,en,zh}/`. A fájl szerkesztése után: `node scripts/build-site.mjs`, hogy az ellenőrző másolata kövesse.
+
 Az útmutató ábrájának sora: Source: own editing with AI assistance.

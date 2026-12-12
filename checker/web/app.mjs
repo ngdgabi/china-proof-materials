@@ -1,4 +1,6 @@
 import { extractBytes, renderReport, scanDocuments } from "../engine/core.mjs";
+import { CREATOR } from "./creator-data.js";
+import { creatorBlockHtml } from "./creator-view.mjs";
 import { ALLOWLIST, RULE_PACK } from "./rules-data.js";
 
 const UI = {
@@ -82,6 +84,24 @@ function t() {
   return UI[state.lang] || UI.en;
 }
 
+const CHECKER_MEDIA = {
+  illusAlt: {
+    hu: "Nagyító egy üres papírlap felett",
+    en: "A magnifying glass over a blank sheet of paper",
+    zh: "放大镜置于一张空白纸上",
+  },
+  photoAlt: {
+    hu: "Longjing tea csészében",
+    en: "Longjing tea steeping in a gaiwan",
+    zh: "盖碗中的龙井茶",
+  },
+  credit: {
+    hu: `Illusztrációk: saját szerkesztés MI segítségével. Fotó: Difference engine, <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener">CC BY-SA 4.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Longjing_tea_steeping_in_gaiwan.jpg" rel="noopener">forrás</a>.`,
+    en: `Illustrations: own editing with AI assistance. Photo: Difference engine, <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener">CC BY-SA 4.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Longjing_tea_steeping_in_gaiwan.jpg" rel="noopener">source</a>.`,
+    zh: `插图：自行编辑，人工智能协助。照片：Difference engine，<a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener">CC BY-SA 4.0</a>，<a href="https://commons.wikimedia.org/wiki/File:Longjing_tea_steeping_in_gaiwan.jpg" rel="noopener">来源</a>。`,
+  },
+};
+
 function applyLanguage() {
   const text = t();
   document.documentElement.lang = state.lang === "zh" ? "zh-Hans" : state.lang;
@@ -95,6 +115,16 @@ function applyLanguage() {
   $("paste-label").textContent = text.paste;
   $("note").textContent = text.note;
   $("foot").textContent = text.foot;
+  const illus = $("checker-illus");
+  const photo = $("checker-photo");
+  const mediaCredit = $("media-credit");
+  if (illus) illus.alt = CHECKER_MEDIA.illusAlt[state.lang] || CHECKER_MEDIA.illusAlt.en;
+  if (photo) photo.alt = CHECKER_MEDIA.photoAlt[state.lang] || CHECKER_MEDIA.photoAlt.en;
+  if (mediaCredit) mediaCredit.innerHTML = CHECKER_MEDIA.credit[state.lang] || CHECKER_MEDIA.credit.en;
+  const mount = $("creator-mount");
+  if (mount) {
+    mount.innerHTML = creatorBlockHtml(CREATOR, state.lang, mount.dataset.portrait || "./creator/gabor-daniel-nagy-instagram-512.webp", { here: "../../" });
+  }
   document.title = text.title;
   const catalog = document.getElementById("catalog-link");
   if (catalog) {
@@ -248,7 +278,7 @@ document.querySelector(".exports").addEventListener("click", (event) => {
   if (!button) return;
   download(button.dataset.export);
 });
-document.querySelector(".lang").addEventListener("click", (event) => {
+document.querySelector(".seg")?.addEventListener("click", (event) => {
   const button = event.target.closest("[data-lang]");
   if (!button) return;
   state.lang = button.dataset.lang;
