@@ -40,7 +40,7 @@ const UI = {
     truncated: "további, nem listázott találat",
     fix: "Javasolt javítás",
     sources: "Források",
-    foot: "Nem jogi tanács. A minták és az indoklások a 2026-12-12-én átnézett szabálycsomagból valók. A közzétett szabály és az értelmezési kockázat különbségét az útmutató írja le.",
+    foot: "Nem jogi tanács. A minták és az indoklások a 2026. december 12-én átnézett szabálycsomagból valók. A közzétett szabály és az értelmezési kockázat különbségét az útmutató írja le.",
   },
   zh: {
     kicker: "离线筛查 · 不联网",

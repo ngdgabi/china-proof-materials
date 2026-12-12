@@ -1,7 +1,9 @@
 # Preparing teaching, research, and software materials for use in mainland China
 
-**Author:** Dr. habil. Gábor Dániel Nagy, sociologist-economist, University of Szeged  
-**Version date:** 12 December 2026  
+**Author:** Dr. habil. Gábor Dániel Nagy, sociologist-economist, University of Szeged
+
+**Version date:** 12 December 2026
+
 **Sources last checked:** 12 December 2026
 
 This is a practical guide for people who write courses, papers, datasets, websites, or software that may be opened in mainland China, assigned with a Chinese partner, translated into Chinese, or placed on a Chinese platform. It is not a guide to one product. It is not legal advice. A lawyer qualified in the People’s Republic of China has to apply these instruments to a real distribution plan.

@@ -28,10 +28,10 @@ Az üzemeltető csak azt kapja meg, amit a szolgáltató átad: nevet, e-mail-c�
 
 A hozzájárulás önkéntes. Nem vásárol szolgáltatást vagy tartalmat. Nem jár vissza, kivéve ahol a jogszabály visszatérítést ír elő. A kiszámlázott szolgáltatás külön megállapodás.
 
-Egyes fizetési oldalak a szárazföldi Kínából nem biztos, hogy megnyílnak. Ez az elérhetőségről szól, nem a szolgáltatók értékelése.
+Egyes fizetési oldalak a szárazföldi Kínából nem biztos, hogy megnyílnak. Ez az elérhetőségről szól, nem a szolgáltatók értékeléséről.
 
 ## Jogok
 
-Az érintett kérheti a rá vonatkozó adat elérését, helyesbítését, törlését, a kezelés korlátozását, tiltakozhat a kezelés ellen, és kérheti az adatok hordozhatóságát. A kérés az üzemeltető e-mail-címére küldhető.
+Az érintett kérheti a rá vonatkozó adatokhoz való hozzáférést, azok helyesbítését, törlését, a kezelés korlátozását, tiltakozhat a kezelés ellen, és kérheti az adatok hordozhatóságát. A kérés az üzemeltető e-mail-címére küldhető.
 
 Panasz a Nemzeti Adatvédelmi és Információszabadság Hatóságnál tehető: 1055 Budapest, Falk Miksa utca 9–11., [naih.hu](https://naih.hu).

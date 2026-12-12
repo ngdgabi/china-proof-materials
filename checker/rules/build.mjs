@@ -216,7 +216,7 @@ const rules = [
     title: L("Tibet wording", "Tibetre utaló megfogalmazás", "涉藏表述"),
     rationale: L(
       "Tibet as a research topic is not a listed offence. Materials that advocate separatism, or that platforms read that way, sit next to the published prohibition on undermining national unity. A descriptive ethnography and a slogan are not the same text. This hit only asks for a human reading.",
-      "Tibet kutatási témaként nem felsorolt bűncselekmény. Az elszakadást sürgető, vagy a platformok által annak olvasott anyag a nemzeti egység aláásásának tilalma mellett áll. A leíró néprajz és a jelszó nem ugyanaz a szöveg. Ez a találat csak emberi olvasást kér.",
+      "Tibet kutatási témaként nem felsorolt bűncselekmény. Az elszakadást sürgető vagy a platformok által annak olvasott anyag a nemzeti egység aláásásának tilalma mellé kerül. A leíró néprajz és a jelszó nem ugyanaz a szöveg. Ez a találat csak emberi olvasást kér.",
       "作为研究题目的西藏并不是一条单独的罪名。主张分裂或被平台读成主张分裂的材料，靠近“破坏国家统一”的已公布禁止项。描述性的民族志和口号不是同一类文本。这条命中只要求人工阅读。",
     ),
     sources: [S.eco, S.genai],
@@ -252,7 +252,7 @@ const rules = [
     title: L("Hong Kong wording", "Hongkongra utaló megfogalmazás", "涉港表述"),
     rationale: L(
       "Hong Kong is also an ordinary place of publication. Political narratives about the 2019 protests, independence, or sanctions draw platform review. A publisher’s city in a citation can be allow-listed on that line.",
-      "Hongkong közönséges kiadási hely is. A 2019-es tüntetések, a függetlenség vagy a szankciók politikai elbeszélése platformellenőrzést vonhat. A hivatkozás kiadói városa az adott sorban kivételként jelölhető.",
+      "Hongkong közönséges kiadási hely is. A 2019-es tüntetések, a függetlenség vagy a szankciók politikai elbeszélése platformellenőrzést vonhat maga után. A hivatkozás kiadói városa az adott sorban kivételként jelölhető.",
       "香港也可以只是普通的出版地。关于2019年抗议、独立或制裁的政治叙述会进入平台审看。参考文献里的出版城市可以在该行加允许标记。",
     ),
     sources: [S.eco],
@@ -288,7 +288,7 @@ const rules = [
     title: L("Falun Gong wording", "Falun Gong", "法轮功表述"),
     rationale: L(
       "Article 6 of the 2020 content-ecosystem provisions prohibits producing information that promotes cults (邪教). Chinese authorities classify Falun Gong under that heading. A scholarly description is not the same act as promotion, but the name is a high-sensitivity string on mainland platforms. This hit is a review prompt, not a finding that the file breaks Article 6.",
-      "A 2020-as tartalomökológiai rendelkezés 6. cikke tiltja a szektákat (邪教) népszerűsítő információ előállítását. A kínai hatóságok a Falun Gongot ebbe a körbe sorolják. A tudományos leírás nem azonos a népszerűsítéssel, a név viszont erősen érzékeny karakterlánc a szárazföldi platformokon. Ez a találat átnézési jelzés, nem annak megállapítása, hogy a fájl megsérti a 6. cikket.",
+      "A 2020-as tartalomökológiai rendelkezés 6. cikke tiltja a szektákat (邪教) népszerűsítő információ előállítását. A kínai hatóságok a Falun Gongot ebbe a körbe sorolják. A tudományos leírás nem azonos a népszerűsítéssel, a név viszont erősen érzékeny kifejezés a szárazföldi platformokon. Ez a találat átnézési jelzés, nem annak megállapítása, hogy a fájl megsérti a 6. cikket.",
       "2020年内容生态规定第六条禁止制作宣扬邪教的信息。中国主管机关将法轮功归入这一类。学术描述不等于宣扬，但该名称在大陆平台上是高敏感字符串。这条命中是审阅提示，不是认定该文件违反第六条。",
     ),
     sources: [S.eco],
@@ -306,7 +306,7 @@ const rules = [
     title: L("Leadership names", "Vezetői nevek", "领导人姓名"),
     rationale: L(
       "Naming a current leader is ordinary in political science. Insults, rumours, and memes about the leader are a frequent reason for takedown, and generative-AI safety texts treat harm to the national image as a training-data risk (GB/T 45654-2025, Appendix A.1). Keep analysis sourced and descriptive in any mainland edition.",
-      "Egy hivatalban lévő vezető megnevezése a politikatudományban hétköznapi. A vezetőről szóló sértés, pletyka és mém gyakori levételi ok, a generatív AI biztonsági szöveg a nemzeti imázs sérelmét tanítóadat-kockázatként kezeli (GB/T 45654-2025, A.1 függelék). A szárazföldi kiadásban az elemzés legyen forrásolt és leíró.",
+      "Egy hivatalban lévő vezető megnevezése a politikatudományban hétköznapi. A vezetőről szóló sértés, pletyka és mém gyakori levételi ok, és a generatív AI biztonsági szövegek a nemzeti kép sérelmét tanítóadat-kockázatként kezelik (GB/T 45654-2025, A.1 függelék). A szárazföldi kiadásban az elemzés legyen forrásolt és leíró.",
       "在政治学中写出现任领导人的姓名是平常的。针对领导人的侮辱、谣言和梗是常见的下架原因。生成式人工智能安全标准把损害国家形象列为训练数据风险（GB/T 45654-2025附录A.1）。大陆版本中的分析应有出处、保持叙述。",
     ),
     sources: [S.gbt, S.gbtEn, S.tc260, S.eco],
@@ -342,7 +342,7 @@ const rules = [
     title: L("Religion wording", "Vallási megfogalmazás", "宗教表述"),
     rationale: L(
       "Teaching religion is not forbidden. Article 6 of the 2020 content rules prohibits content that undermines the state’s religious policy or promotes cults and feudal superstition. The 2023 app-filing notice says education and religion apps must submit the competent authority’s approval when they file. This info-level hit only marks that a filing or a wording review may be needed. It will fire often in a sociology of religion syllabus.",
-      "A vallás tanítása nem tilos. A 2020-as tartalmi szabály 6. cikke tiltja az állami valláspolitikát sértő, valamint a szektákat és a feudális babonát népszerűsítő tartalmat. A 2023-as alkalmazás-nyilvántartási közlemény szerint az oktatási és vallási alkalmazásoknak a hatáskörrel rendelkező hatóság jóváhagyását is be kell nyújtaniuk. Ez az info szintű találat csak azt jelzi, hogy nyilvántartás vagy szövegezési átnézés kellhet. Vallásszociológiai tantervben gyakran megszólal.",
+      "A vallás tanítása nem tilos. A 2020-as tartalomökológiai rendelkezés 6. cikke tiltja az állami valláspolitikát sértő, valamint a szektákat és a feudális babonát népszerűsítő tartalmat. A 2023-as alkalmazás-nyilvántartási közlemény szerint az oktatási és vallási alkalmazásoknak a hatáskörrel rendelkező hatóság jóváhagyását is be kell nyújtaniuk. Ez az info szintű találat csak azt jelzi, hogy nyilvántartás vagy szövegezési átnézés kellhet. Vallásszociológiai tantervben gyakran megszólal.",
       "讲授宗教并不被禁止。2020年内容规则第六条禁止破坏国家宗教政策、宣扬邪教和封建迷信的内容。2023年应用程序备案通知要求，从事教育、宗教等业务的应用在备案时提交主管部门审核同意的文件。这条信息级命中只表示可能需要备案或审读措辞。宗教社会学大纲里会经常出现。",
     ),
     sources: [S.eco, S.app],
@@ -361,7 +361,7 @@ const rules = [
     title: L("“Universal values” framing", "„Egyetemes értékek” keretezés", "“普世价值”框架"),
     rationale: L(
       "Document 9 (an internal Party communiqué dated 22 April 2013, not a published law) lists promoting “universal values” among seven ideological trends it tells Party organs to resist. ChinaFile published an English translation on 8 November 2013. A political-theory course may need the term. The risk is interpretive: a mainland textbook review may treat an endorsing tone differently from a citation of the communiqué itself.",
-      "A 9. számú dokumentum (2013. április 22-i belső párti közlemény, nem kihirdetett törvény) az „egyetemes értékek” hirdetését azon hét ideológiai irány közé sorolja, amelyekkel szemben a pártszerveknek ellenállást ír elő. A ChinaFile 2013. november 8-án angol fordítást közölt. Egy politikaelméleti kurzusnak szüksége lehet a kifejezésre. A kockázat értelmezési: a szárazföldi tankönyvi átnézés az igenlő hangnemet másképp kezelheti, mint magának a közleménynek az idézését.",
+      "A 9. számú dokumentum (2013. április 22-i párton belüli közlemény, nem kihirdetett törvény) az „egyetemes értékek” hirdetését azon hét ideológiai irány közé sorolja, amelyekkel szemben a pártszerveknek ellenállást ír elő. A ChinaFile 2013. november 8-án angol fordítást közölt. Egy politikaelméleti kurzusnak szüksége lehet a kifejezésre. A kockázat értelmezési: a szárazföldi tankönyvi átnézés az igenlő hangnemet másképp kezelheti, mint magának a közleménynek az idézését.",
       "9号文件（2013年4月22日的党内通报，不是公布的法律）把宣扬“普世价值”列为要求党组织防范的七种思潮之一。ChinaFile于2013年11月8日发表英译。政治理论课程可能需要这个词。风险是解释性的：大陆教材审查对赞同语气和对通报本身的引用，处理可能不同。",
     ),
     sources: [S.doc9],
@@ -379,7 +379,7 @@ const rules = [
     title: L("Western constitutionalism framing", "Nyugati alkotmányosság", "西方宪政框架"),
     rationale: L(
       "Document 9’s first item is “promoting Western constitutional democracy”, including separation of powers, a multi-party system, general elections, and an independent judiciary, read by the communiqué as an attempt to undermine Party leadership. Comparative constitutional law can discuss those institutions by name. What the checker flags is the vocabulary a reviewer associates with that item, not a ban on the institutions as objects of study.",
-      "A 9. számú dokumentum első pontja a „nyugati alkotmányos demokrácia” hirdetése, benne a hatalommegosztással, a többpártrendszerrel, az általános választással és a független bíráskodással; a közlemény ezt a párvezetés aláásására irányuló kísérletként olvassa. Az összehasonlító alkotmányjog néven tárgyalhatja ezeket az intézményeket. A kereső azt a szókincset jelzi, amelyet egy átnéző ehhez a ponthoz köt, nem azt, hogy az intézményeket tilos tanulmányozni.",
+      "A 9. számú dokumentum első pontja a „nyugati alkotmányos demokrácia” hirdetése, benne a hatalommegosztással, a többpártrendszerrel, az általános választásokkal és a független bíráskodással; a közlemény ezt a pártvezetés aláásására irányuló kísérletként olvassa. Az összehasonlító alkotmányjog a nevükön tárgyalhatja ezeket az intézményeket. A kereső azt a szókincset jelzi, amelyet egy átnéző ehhez a ponthoz köt, nem azt, hogy az intézményeket tilos tanulmányozni.",
       "9号文件第一条是“宣扬西方宪政民主”，包括三权分立、多党制、普选和司法独立；通报把这读作削弱党的领导的尝试。比较宪法可以指名讨论这些制度。本工具标出的是审读者会联想到该条的用语，不是禁止把这些制度当作研究对象。",
     ),
     sources: [S.doc9],
@@ -492,7 +492,7 @@ const rules = [
     title: L("Exit-from-a-coercive-system framing", "Kivonulás egy kényszerítő rendszerből", "从强制体制退出的框架"),
     rationale: L(
       "No published rule bans discussing migration or institutional constraints. A narrative that invites the reader to withdraw from a system described as coercive can be read, by a platform or a textbook reviewer, next to the generative-AI safety categories for endangering national security or harming the national image (GB/T 45654-2025, Appendix A.1). The bare English word “exit” is intentionally not a pattern: it collides with exit codes and UI labels. Rewrite a China edition toward “institutional constraint” or “regulatory burden” if the claim does not require the stronger word.",
-      "Nincs olyan kihirdetett szabály, amely tiltaná a migráció vagy az intézményi korlátok tárgyalását. Az az elbeszélés, amely az olvasót egy kényszerítőnek mondott rendszerből való kivonulásra hívja, egy platform vagy tankönyvi átnéző számára a nemzetbiztonság veszélyeztetése vagy a nemzeti imázs sérelme mellé kerülhet (GB/T 45654-2025, A.1 függelék). Az angol „exit” szó önmagában szándékosan nem minta: ütközik a kilépési kódokkal és a felületi feliratokkal. A kínai kiadásban, ha az állítás nem kívánja az erősebb szót, írja át „intézményi korlátra” vagy „szabályozási teherre”.",
+      "Nincs olyan kihirdetett szabály, amely tiltaná a migráció vagy az intézményi korlátok tárgyalását. Az az elbeszélés, amely az olvasót egy kényszerítőnek mondott rendszerből való kivonulásra hívja, egy platform vagy tankönyvi átnéző számára a nemzetbiztonság veszélyeztetése vagy a nemzeti kép sérelme mellé kerülhet (GB/T 45654-2025, A.1 függelék). Az angol „exit” szó önmagában szándékosan nem minta: ütközik a kilépési kódokkal és a felületi feliratokkal. A kínai kiadásban, ha az állítás nem kívánja az erősebb szót, írja át „intézményi korlátra” vagy „szabályozási teherre”.",
       "没有公布的规则禁止讨论迁移或制度约束。号召读者从被写成强制的体制中退出的叙述，可能被平台或教材审读者放在危害国家安全或损害国家形象的生成式人工智能安全类别旁边（GB/T 45654-2025附录A.1）。英文单词 exit 故意不单独作为模式，因为它会和退出码、界面标签冲突。如果论断并不需要更重的词，大陆版本宜改成“制度约束”或“监管负担”。",
     ),
     sources: [S.gbt, S.gbtEn, S.tc260],
@@ -556,7 +556,7 @@ const rules = [
     title: L("Virtual-currency mining", "Virtuálisvaluta-bányászat", "虚拟货币挖矿"),
     rationale: L(
       "Point 9 of 银发〔2026〕42号 continues the crackdown on virtual-currency mining, refers to 发改运行〔2021〕1283号, and says existing projects are to be shut, new projects are forbidden, and mining-machine makers must not sell machines inside the mainland. A photo of a mining farm with a purchasing link is a different object from a sentence in an energy-economics paper. The checker flags the mining words so the link and the sales pitch can be removed.",
-      "A 银发〔2026〕42号 9. pontja folytatja a virtuálisvaluta-bányászat felszámolását, hivatkozik a 发改运行〔2021〕1283号 közleményre, és kimondja, hogy a meglévő projekteket le kell állítani, új projektet tilos indítani, a bányászgépgyártók pedig a szárazföldön nem értékesíthetnek gépeket. Egy vásárlási linkkel ellátott bánya-fotó más tárgy, mint egy energiagazdasági tanulmány mondata. A kereső a bányászati szavakat jelzi, hogy a link és az eladási szöveg kikerülhessen.",
+      "A 银发〔2026〕42号 9. pontja folytatja a virtuálisvaluta-bányászat felszámolását, hivatkozik a 发改运行〔2021〕1283号 közleményre, és kimondja, hogy a meglévő projekteket le kell állítani, új projektet tilos indítani, a bányászgépgyártók pedig a szárazföldön nem értékesíthetnek gépeket. Egy vásárlási linkkel ellátott bányafotó más tárgy, mint egy energiagazdasági tanulmány mondata. A kereső a bányászati szavakat jelzi, hogy a link és az eladási szöveg kikerülhessen.",
       "银发〔2026〕42号第九点延续对虚拟货币挖矿的整治，引用发改运行〔2021〕1283号，要求关停存量项目、禁止新增项目，并禁止矿机制造企业在境内提供销售等服务。带购买链接的矿场照片，和能源经济学论文里的一句话，不是同一对象。本工具标出挖矿用语，以便去掉链接和推销文字。",
     ),
     sources: [S.pboc],
@@ -633,12 +633,12 @@ const rules = [
     title: L("Synthetic media without a visible label", "Jelöletlen szintetikus média", "未标注的生成合成内容"),
     rationale: L(
       "The labeling measures (国信办通字〔2025〕2号, issued 7 March 2025, effective 1 September 2025) and mandatory standard GB 45438-2025 (published 28 February 2025, effective the same day) require explicit labels and implicit file-metadata labels for AI-generated or synthetic text, image, audio, video, and virtual scenes, in the situations already covered by the deep-synthesis rules, the algorithm rules, and the generative-AI measures. Deep-synthesis Article 17 specifically names synthetic voice and face generation that could confuse the public. A file on a lecturer’s laptop is not, by that fact, a service to the mainland public. A video uploaded to a Chinese platform, or a feature that generates voice for users in China, is in the conversation. This rule fires when a file mentions a synthetic-media tool or product and nowhere in that file is there a label phrase. It does not open the audio.",
-      "A jelölési intézkedés (国信办通字〔2025〕2号, kiadva 2025. március 7-én, hatályos 2025. szeptember 1-jétől) és a kötelező GB 45438-2025 szabvány (közzétéve 2025. február 28-án, ugyanettől a naptól hatályos) kifejezett és a fájl metaadatába írt implicit jelölést ír elő az AI által előállított vagy szintetikus szövegre, képre, hangra, videóra és virtuális jelenetre, azokban a helyzetekben, amelyeket a mélyszintézis-szabály, az algoritmusszabály és a generatív AI-intézkedés már lefed. A mélyszintézis 17. cikke külön nevesíti a közönséget megtéveszthető szintetikus hangot és arcot. Egy oktató laptopján álló fájl ettől még nem szolgáltatás a szárazföldi nyilvánosság felé. Egy kínai platformra feltöltött videó, vagy egy Kínában lévő felhasználóknak hangot előállító funkció már igen. A szabály akkor jelez, ha a fájl szintetikusmédia-eszközt vagy terméket említ, és ugyanabban a fájlban sehol nincs jelölőfordulat. A hangot nem nyitja meg.",
+      "A jelölési intézkedés (国信办通字〔2025〕2号, kiadva 2025. március 7-én, hatályos 2025. szeptember 1-jétől) és a kötelező GB 45438-2025 szabvány (közzétéve 2025. február 28-án, ugyanettől a naptól hatályos) kifejezett és a fájl metaadatába írt implicit jelölést ír elő az AI által előállított vagy szintetikus szövegre, képre, hangra, videóra és virtuális jelenetre, azokban a helyzetekben, amelyeket a mélyszintézis-szabály, az algoritmusszabály és a generatív AI-intézkedés már lefed. A mélyszintézis 17. cikke külön nevesíti a közönséget megtéveszthető szintetikus hangot és arcot. Egy oktató laptopján lévő fájl ettől még nem szolgáltatás a szárazföldi nyilvánosság felé. Egy kínai platformra feltöltött videó vagy egy Kínában lévő felhasználóknak hangot előállító funkció már igen. A szabály akkor jelez, ha a fájl szintetikusmédia-eszközt vagy terméket említ, és ugyanabban a fájlban sehol nincs jelölőfordulat. A hangot nem nyitja meg.",
       "《人工智能生成合成内容标识办法》（国信办通字〔2025〕2号，2025年3月7日印发，2025年9月1日起施行）和强制性国家标准 GB 45438-2025（2025年2月28日发布，同日施行）要求，在深度合成规定、算法规定和生成式人工智能办法已经覆盖的情形中，对人工智能生成或合成的文本、图片、音频、视频和虚拟场景添加显式标识和文件元数据中的隐式标识。深度合成规定第十七条专门列出可能使公众混淆的合成人声和人脸生成。教师笔记本电脑上的文件并不因此就是向境内公众提供的服务。上传到中国平台的视频，或面向中国境内用户生成语音的功能，则属于需要讨论的范围。本规则在文件提到合成媒体工具或产品、且同一文件中没有任何标识用语时触发。它不会打开音频。",
     ),
     suggestedFix: L(
       "If the file ships or describes synthetic media for a Chinese platform, add a visible label such as “AI-generated synthetic voice” / “人工智能生成合成” and a metadata label under GB 45438-2025. If the file only cites a vendor, allow-list the line after review: china-proof-allow: label.synthetic-unlabeled.",
-      "Ha a fájl szintetikus médiát visz vagy ír le egy kínai platformra, tegyen rá látható jelölést, például „AI-generated synthetic voice” / „人工智能生成合成”, és a GB 45438-2025 szerinti metaadat-jelölést. Ha a fájl csak hivatkozik egy szolgáltatóra, átnézés után kivétel: china-proof-allow: label.synthetic-unlabeled.",
+      "Ha a fájl szintetikus médiát visz egy kínai platformra, vagy ilyet ír le, tegyen rá látható jelölést, például „AI-generated synthetic voice” / „人工智能生成合成”, és a GB 45438-2025 szerinti metaadat-jelölést. Ha a fájl csak hivatkozik egy szolgáltatóra, átnézés után kivétel: china-proof-allow: label.synthetic-unlabeled.",
       "如果该文件面向中国平台提供或描述合成媒体，请加上可见标识，例如“人工智能生成合成语音”，并按 GB 45438-2025 写入元数据标识。如果只是引用供应商，审阅后在该行加上 china-proof-allow: label.synthetic-unlabeled。",
     ),
     sources: [S.label, S.labelEn, S.gb45438, S.deep, S.genai],
@@ -663,7 +663,7 @@ const rules = [
     ),
     suggestedFix: L(
       "For a build that must run in the mainland, remove the runtime call and ship the teaching text with the app. If you later offer generation to people in China, read the measures before you do, including the security-assessment and algorithm-filing hooks in Article 17.",
-      "Ha a buildnek a szárazföldön kell futnia, vegye ki a futásidejű hívást, és a tananyag szövegét az alkalmazással együtt adja. Ha később Kínában lévő személyeknek generálást kínál, előtte olvassa el az intézkedést, beleértve a 17. cikk biztonságiértékelési és algoritmus-nyilvántartási kapcsolóit.",
+      "Ha a buildnek a szárazföldön kell futnia, vegye ki a futásidejű hívást, és a tananyag szövegét az alkalmazással együtt adja. Ha később Kínában lévő személyeknek generálást kínál, előtte olvassa el az intézkedést, beleértve a 17. cikk biztonsági értékelési és algoritmus-nyilvántartási kapcsolóit.",
       "如果该版本必须在大陆运行，请去掉运行时调用，把教学内容随应用一并提供。如果以后要向中国境内的人提供生成功能，请先阅读办法，包括第十七条的安全评估和算法备案。",
     ),
     sources: [S.genai, S.genaiEn, S.openai, S.anthropic, S.gemini, S.algo],
@@ -680,7 +680,7 @@ const rules = [
     title: L("Possible API credential", "Lehetséges API-kulcs", "疑似 API 密钥"),
     rationale: L(
       "A key committed to teaching materials will leak, and a key for a vendor that does not offer service in mainland China will also fail there. The report redacts the match. This checker does not send it anywhere. Rotate any real key that this pattern found.",
-      "A tananyagba került kulcs kiszivárog, a szárazföldi Kínában szolgáltatást nem kínáló szolgáltató kulcsa pedig ott nem is fog működni. A jelentés a találatot rövidíti. Ez a kereső sehova nem küldi. A valódi kulcsot cserélje le.",
+      "A tananyagba került kulcs kiszivárog, a szárazföldi Kínában szolgáltatást nem kínáló szolgáltató kulcsa pedig ott nem is fog működni. A jelentés a találatot kitakarja. Ez a kereső sehova nem küldi. A valódi kulcsot cserélje le.",
       "写进教学材料的密钥会泄露；不向中国大陆提供服务的供应商密钥，在当地也无法使用。报告会截短匹配文本。本工具不会把它发送到任何地方。请轮换本规则找到的真实密钥。",
     ),
     suggestedFix: L(
@@ -787,7 +787,7 @@ rules.push(hostRule({
   title: L("Third-party CDN or font host", "Külső CDN vagy betűtípus-kiszolgáló", "第三方 CDN 或字体主机"),
   rationale: L(
     "A foreign CDN is a single point of failure in a classroom even when the domain is not on a block list. Vendor the file. This hit is low because these particular hosts are not the same case as Google Fonts, which ride on Google domains covered above.",
-    "Egy külföldi CDN akkor is egyetlen hibapont az órán, ha a tartomány nincs tiltólistán. A fájlt tegye a saját csomagba. A találat alacsony szintű, mert ezek a kiszolgálók nem azonosak a Google Fontsszal, amely a fent lefedett Google-tartományokon fut.",
+    "Egy külföldi CDN akkor is egyetlen hibapont az órán, ha a tartomány nincs tiltólistán. A fájlt tegye a saját csomagba. A találat alacsony szintű, mert ezek a kiszolgálók nem azonosak a Google Fonts-szal, amely a fent lefedett Google-tartományokon fut.",
     "即使域名不在屏蔽名单上，境外 CDN 也是课堂上的单点故障。请把文件放进自己的包。这条命中为低级别，是因为这些主机不同于走 Google 域名的 Google Fonts，后者已在上面的规则中覆盖。",
   ),
   suggestedFix: vendorFix,
@@ -803,7 +803,7 @@ rules.push(hostRule({
   title: L("Telemetry endpoint", "Telemetria-végpont", "遥测端点"),
   rationale: L(
     "Two questions may travel together, and they are not the same. According to GreatFire on the dates in the guide’s Appendix B, some of these hosts may fail to load and at least one (googletagmanager.com, page retrieved 12 December 2026) was reported as loading normally. If a script does load and sends identifiers of people in China to a foreign server, the Personal Information Protection Law (effective 1 November 2021) and the 22 March 2024 cross-border data provisions may be relevant. A static teaching app that sends nothing has neither question. The checker sees the host name, not the payload.",
-    "Két kérdés járhat együtt, és nem ugyanaz. A GreatFire szerint, az útmutató B. függelékének dátumain, e kiszolgálók egy része nem biztos, hogy betöltődik, és legalább egyet (a googletagmanager.com-ot, az oldal lehívása 2026. december 12.) rendesen betöltőnek közöltek. Ha egy parancsfájl mégis betölt, és Kínában lévő személyek azonosítóit külföldi kiszolgálóra küldi, a 2021. november 1-jén hatályos személyesadat-védelmi törvény és a 2024. március 22-i határokon átnyúló rendelkezés szóba jöhet. Egy statikus tananyag-alkalmazás, amely semmit nem küld, egyik kérdést sem veti fel. A kereső a kiszolgáló nevét látja, a hasznos terhet nem.",
+    "Két kérdés járhat együtt, és nem ugyanaz. A GreatFire szerint, az útmutató B. függelékének dátumain, e kiszolgálók egy része nem biztos, hogy betöltődik, és legalább egyet (a googletagmanager.com-ot, az oldal lehívása 2026. december 12.) rendesen betöltődőnek közöltek. Ha egy parancsfájl mégis betölt, és Kínában lévő személyek azonosítóit külföldi kiszolgálóra küldi, a 2021. november 1-jén hatályos személyesadat-védelmi törvény és a 2024. március 22-i határokon átnyúló rendelkezés szóba jöhet. Egy statikus tananyag-alkalmazás, amely semmit nem küld, egyik kérdést sem veti fel. A kereső a kiszolgáló nevét látja, az adattartalmat nem.",
     "两个问题可能同时出现，但它们不是同一件事。根据指南附录 B 中的日期、GreatFire 的页面，这些主机里有的未必加载得出来，而且至少有一个（googletagmanager.com，页面于2026年12月12日调取）被报道为可以正常打开。如果脚本确实加载，并把中国境内人员的标识发送到境外服务器，2021年11月1日起施行的个人信息保护法以及2024年3月22日的数据跨境规定就可能相关。什么都不发送的静态教学应用不引出这两个问题。本工具只看见主机名，看不见载荷。",
   ),
   suggestedFix: L(

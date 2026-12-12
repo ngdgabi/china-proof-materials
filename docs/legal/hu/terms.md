@@ -8,7 +8,7 @@ Ezek a feltételek a ngdgabi/china-proof-materials tárolóból közzétett webh
 
 ## A webhely
 
-A webhely ingyenes. Statikus, tájékoztató és oktatási oldal: útmutató tananyag, kutatási és szoftveranyag előkészítéséhez, valamint egy ellenőrző. A tárhely GitHub Pages. A tárhelyszolgáltató a GitHub, Inc.
+A webhely ingyenes. Statikus, tájékoztató és oktatási oldal: útmutató a tananyag, kutatási és szoftveranyag előkészítéséhez, valamint egy ellenőrző. A tárhely GitHub Pages. A tárhelyszolgáltató a GitHub, Inc.
 
 Az oldalak nem helyeznek el sütit. Nincs bennük látogatottságmérő, követőkód, külső betűtípus vagy tartalomszolgáltató hálózat. Nincs olyan űrlap, amely adatot küldene egy kiszolgálóra. A választott színvilág, az ellenőrzőn pedig a választott nyelv a böngésző helyi tárolójában marad az eszközön, és nem jut el az üzemeltetőhöz.
 
@@ -16,17 +16,17 @@ Az ellenőrző teljes egészében a böngészőben fut. A kiválasztott fájlt �
 
 ## Az anyag
 
-Az útmutató és a többi oldal általános tájékoztatás. Nem jogi, adóügyi vagy számviteli tanács, és nem valamely hatóság közlése. Az anyag úgy áll rendelkezésre, ahogy éppen olvasható, tájékoztatásul. Az üzemeltető nem vállalja, hogy teljes, időszerű, vagy egy adott célra alkalmas.
+Az útmutató és a többi oldal általános tájékoztatás. Nem jogi, adóügyi vagy számviteli tanács, és nem valamely hatóság közlése. Az anyag úgy áll rendelkezésre, ahogy éppen olvasható, tájékoztatásul. Az üzemeltető nem vállalja, hogy teljes, időszerű vagy egy adott célra alkalmas.
 
 Egyes hivatkozott szolgáltatások a szárazföldi Kínából nem biztos, hogy megnyílnak. Ez az elérhetőségről szóló mondat, nem a szolgáltatások értékelése.
 
 ## Felhasználás
 
-A tárolóban nincs licencfájl. A package.json a README-re utal („SEE README”), a README pedig nem ad felhasználási engedélyt a webhely saját szövegeire. Ez az oldal sem ad. Másé anyag a jogosultjánál marad. Az útmutató A. függeléke nem közli a 9. számú dokumentumként emlegetett szöveget: egy nem hivatalos fordításból vett rövid idézeteket és egy parafrázist tartalmaz, és ezt ki is mondja.
+A tárolóban nincs licencfájl. A package.json a README-re utal („SEE README”), a README pedig nem ad felhasználási engedélyt a webhely saját szövegeire. Ez az oldal sem ad. Mások anyaga a jogosultjánál marad. Az útmutató A. függeléke nem közli a 9. számú dokumentumként emlegetett szöveget: egy nem hivatalos fordításból vett rövid idézeteket és egy parafrázist tartalmaz, és ezt ki is mondja.
 
 ## Önkéntes támogatás
 
-PayPalon és Revoluton önkéntes hozzájárulás küldhető. Alipay, illetve bankkártya Stripe-on keresztül, még nem érhető el. A hozzájárulás nem vásárol sem szolgáltatást, sem tartalmat ezen az oldalon. Nem jár vissza, kivéve ahol a jogszabály visszatérítést ír elő. Ha az üzemeltető egy szolgáltatást kiszámláz, az a szolgáltatás külön megállapodás, nem ezek a feltételek.
+PayPalon és Revoluton önkéntes hozzájárulás küldhető. Az Alipay, illetve a bankkártya Stripe-on keresztül még nem érhető el. A hozzájárulás nem vásárol sem szolgáltatást, sem tartalmat ezen az oldalon. Nem jár vissza, kivéve ahol a jogszabály visszatérítést ír elő. Ha az üzemeltető egy szolgáltatást kiszámláz, az a szolgáltatás külön megállapodás, nem ezek a feltételek.
 
 ## Jog és nyelv
 

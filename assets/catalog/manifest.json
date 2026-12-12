@@ -169,7 +169,7 @@
       "image": "illus_s2-6.webp",
       "image2x": "illus_s2-6@2x.webp",
       "alt": {
-        "hu": "Összehajtott üres papírtérkép iránytűrózsával és tekerccsel",
+        "hu": "Összehajtott üres papírtérkép szélrózsával és tekerccsel",
         "en": "A folded blank paper map with a compass rose and a scroll",
         "zh": "一张折起的空白纸质地图，带有罗盘图案，旁边有卷轴"
       }
@@ -242,7 +242,7 @@
       "id": 14,
       "slug": "s3-1",
       "title": {
-        "hu": "3.1 Helyek, események és szervezetek, amelyek átnézést vonnak",
+        "hu": "3.1 Helyek, események és szervezetek, amelyek átnézést vonnak maguk után",
         "en": "3.1 Places, events, and organisations that draw review",
         "zh": "3.1 会引出审看的地方、事件和组织"
       },
@@ -393,7 +393,7 @@
       "image": "illus_s7.webp",
       "image2x": "illus_s7@2x.webp",
       "alt": {
-        "hu": "Kötött könyvek és átkötött tekercsek halma bambusz könyvjelzővel",
+        "hu": "Kötött könyvek és átkötött tekercsek halma bambuszkönyvjelzővel",
         "en": "A stack of bound books and tied scrolls with a bamboo bookmark",
         "zh": "一摞线装书和扎好的卷轴，配有竹制书签"
       }
