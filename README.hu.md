@@ -60,7 +60,7 @@ A `checker/samples/clean-methods.md` csendes marad. A `lecture-mixed.md`, az `ap
 
 ## Pages
 
-A `.github/workflows/pages.yml` a `main` ágra érkező push után közzéteszi a `node scripts/build-site.mjs` által összeállított oldalt: az útmutató HTML-jét, a PDF-et és a DOCX-ot, valamint az ellenőrzőt. A tároló címe:
+A `.github/workflows/pages.yml` a `main` ágra érkező push után a `node scripts/build-site.mjs` által a meglévő útmutatókból épített katalógust teszi közzé: szakaszok, a három függelék, letöltések és az ellenőrző. A nyitó nyelv a magyar. A cím:
 
 https://ngdgabi.github.io/china-proof-materials/
 

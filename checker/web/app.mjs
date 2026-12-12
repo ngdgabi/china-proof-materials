@@ -96,6 +96,11 @@ function applyLanguage() {
   $("note").textContent = text.note;
   $("foot").textContent = text.foot;
   document.title = text.title;
+  const catalog = document.getElementById("catalog-link");
+  if (catalog) {
+    catalog.textContent = { hu: "Katalógus", en: "Catalogue", zh: "目录" }[state.lang] || "Catalogue";
+    catalog.href = { hu: "../../index.html", en: "../../en/index.html", zh: "../../zh/index.html" }[state.lang] || "../../index.html";
+  }
   for (const button of document.querySelectorAll("[data-lang]")) {
     button.setAttribute("aria-pressed", button.dataset.lang === state.lang ? "true" : "false");
   }

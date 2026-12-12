@@ -40,7 +40,7 @@ Ki fogja az anyagot ténylegesen használni?
                                                  réteg.
 ```
 
-Source: own editing with AI assistance
+Forrás: saját szerkesztés MI segítségével
 
 ## 1. Mikor számít bármi is
 
@@ -341,4 +341,4 @@ Ezek a mondatok azt mondják, amit ezek a szövegek mondanak. Önmagukban nem sz
 
 A piszkozat elkészítésében mesterséges intelligencia segített, a szerző átnézte és véglegesítette.
 
-A 0. szakasz ábrája ezt a sort viseli: Source: own editing with AI assistance.
+A 0. szakasz ábrája ezt a sort viseli: Forrás: saját szerkesztés MI segítségével.

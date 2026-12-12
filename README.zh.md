@@ -60,7 +60,7 @@ npm test
 
 ## Pages
 
-`.github/workflows/pages.yml` 在推送到 `main` 之后，发布由 `node scripts/build-site.mjs` 组装的网站：指南的 HTML、PDF 和 DOCX，以及检查器。本仓库的地址是：
+`.github/workflows/pages.yml` 在推送到 `main` 之后，发布由 `node scripts/build-site.mjs` 根据仓库里已有指南生成的目录站：各节卡片、三个附录、下载和检查器。默认语言是匈牙利文。地址是：
 
 https://ngdgabi.github.io/china-proof-materials/
 
