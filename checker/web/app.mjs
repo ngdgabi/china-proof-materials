@@ -1,4 +1,6 @@
 import { extractBytes, renderReport, scanDocuments } from "../engine/core.mjs";
+import { CREATOR } from "./creator-data.js";
+import { creatorBlockHtml } from "./creator-view.mjs";
 import { ALLOWLIST, RULE_PACK } from "./rules-data.js";
 
 const UI = {
@@ -95,6 +97,10 @@ function applyLanguage() {
   $("paste-label").textContent = text.paste;
   $("note").textContent = text.note;
   $("foot").textContent = text.foot;
+  const mount = $("creator-mount");
+  if (mount) {
+    mount.innerHTML = creatorBlockHtml(CREATOR, state.lang, mount.dataset.portrait || "./creator/gabor-daniel-nagy.jpg");
+  }
   document.title = text.title;
   const catalog = document.getElementById("catalog-link");
   if (catalog) {
@@ -248,7 +254,7 @@ document.querySelector(".exports").addEventListener("click", (event) => {
   if (!button) return;
   download(button.dataset.export);
 });
-document.querySelector(".lang").addEventListener("click", (event) => {
+document.querySelector(".seg")?.addEventListener("click", (event) => {
   const button = event.target.closest("[data-lang]");
   if (!button) return;
   state.lang = button.dataset.lang;

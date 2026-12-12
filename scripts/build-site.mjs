@@ -5,12 +5,36 @@
  */
 
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
+import { dirname, join, resolve } from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
+import { creatorBlockHtml, creatorCardHtml } from "../checker/web/creator-view.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const site = join(root, "site");
 const assetDir = join(root, "scripts", "site");
+let creatorData = null;
+
+function loadCreator() {
+  return JSON.parse(readFileSync(join(root, "creator.json"), "utf8"));
+}
+
+function syncCreatorFiles(creator) {
+  writeFileSync(
+    join(root, "checker", "web", "creator-data.js"),
+    `export const CREATOR = ${JSON.stringify(creator, null, 2)};\n`,
+  );
+  const indexPath = join(root, "checker", "web", "index.html");
+  const html = readFileSync(indexPath, "utf8");
+  const block = creatorBlockHtml(creator, "en", "./creator/gabor-daniel-nagy.jpg");
+  if (!html.includes("<!-- creator:begin -->") || !html.includes("<!-- creator:end -->")) {
+    throw new Error("checker/web/index.html is missing creator mount markers");
+  }
+  const next = html.replace(
+    /<!-- creator:begin -->[\s\S]*?<!-- creator:end -->/,
+    `<!-- creator:begin -->\n${block}\n<!-- creator:end -->`,
+  );
+  writeFileSync(indexPath, next);
+}
 
 const LANGS = [
   { id: "hu", html: "hu", file: "docs/hu/GUIDE.md", home: "", label: "Magyar" },
@@ -365,9 +389,12 @@ function langSwitch(current, here, slug) {
   return `<nav class="seg" aria-label="Language">${links.join("")}</nav>`;
 }
 
-function shell({ lang, title, body, here, slug }) {
+function shell({ lang, title, body, here, slug, footNote }) {
   const ui = UI[lang];
   const home = lang === "hu" ? `${here}index.html` : `${here}${LANGS.find((item) => item.id === lang).home}index.html`;
+  if (!creatorData) throw new Error("creator.json was not loaded");
+  const block = creatorBlockHtml(creatorData, lang, `${here}checker/web/creator/gabor-daniel-nagy.jpg`);
+  const legal = footNote ? `<div class="wrap legal">${footNote}</div>` : "";
   return `<!DOCTYPE html>
 <html lang="${LANGS.find((item) => item.id === lang).html}" data-theme="light">
 <head>
@@ -389,6 +416,7 @@ ${themeBoot()}
   </div>
 </header>
 ${body}
+<footer class="site-footer"><div class="wrap">${block}</div>${legal}</footer>
 <script src="${here}assets/theme.js"></script>
 </body>
 </html>
@@ -411,7 +439,9 @@ function catalogPage(lang, guide, items, extra) {
       </div>
     </article>`;
   }).join("\n");
-  const catButtons = ["all", ...new Set(items.map((item) => item.cat).concat(extra.map((item) => item.cat)))].map((cat) => {
+  const here = lang === "hu" ? "" : "../";
+  const lead = creatorCardHtml(creatorData, lang, `${here}checker/web/creator/gabor-daniel-nagy.jpg`);
+  const catButtons = ["all", ...new Set(["creator", ...items.map((item) => item.cat), ...extra.map((item) => item.cat)])].map((cat) => {
     const label = cat === "all" ? ui.all : ui.cats[cat];
     const pressed = cat === "all" ? "true" : "false";
     return `<button type="button" class="chip" data-filter="cat" data-value="${cat}" aria-pressed="${pressed}">${escapeHtml(label)}</button>`;
@@ -434,14 +464,14 @@ function catalogPage(lang, guide, items, extra) {
     </div>
   </div>
   <div class="wrap grid" data-catalog>
+    ${lead}
     ${cards}
   </div>
   <p class="wrap empty" id="catalog-empty" hidden>${escapeHtml(ui.empty)}</p>
 </main>
-<footer class="site-footer"><div class="wrap"><p>${escapeHtml(bits.meta[0] || "")}</p><p>${inlineHtml(bits.note)}</p></div></footer>
-<script src="${lang === "hu" ? "" : "../"}assets/catalog.js"></script>`;
-  const here = lang === "hu" ? "" : "../";
-  return shell({ lang, title: bits.title, body, here });
+<script src="${here}assets/catalog.js"></script>`;
+  const footNote = `<p>${escapeHtml(bits.meta[0] || "")}</p><p>${inlineHtml(bits.note)}</p>`;
+  return shell({ lang, title: bits.title, body, here, footNote });
 }
 
 function detailPage(lang, item, homeHref, exportPrefix) {
@@ -496,9 +526,13 @@ function write(path, contents) {
 }
 
 function build() {
+  creatorData = loadCreator();
+  for (const lang of LANGS) UI[lang.id].cats.creator = creatorData.text.creator[lang.id];
+  syncCreatorFiles(creatorData);
   rmSync(site, { recursive: true, force: true });
   mkdirSync(join(site, "assets"), { recursive: true });
   cpSync(join(assetDir, "catalog.css"), join(site, "assets", "catalog.css"));
+  cpSync(join(root, "checker", "web", "creator.css"), join(site, "assets", "creator.css"));
   cpSync(join(assetDir, "catalog.js"), join(site, "assets", "catalog.js"));
   cpSync(join(assetDir, "theme.js"), join(site, "assets", "theme.js"));
   cpSync(join(root, "exports"), join(site, "exports"), { recursive: true });
@@ -563,4 +597,7 @@ function build() {
   console.log(`catalog ${guides[0].items.length} sections × ${LANGS.length} languages`);
 }
 
-build();
+export { build };
+
+const invokedDirectly = process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href;
+if (invokedDirectly) build();

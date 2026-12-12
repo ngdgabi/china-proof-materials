@@ -66,4 +66,6 @@ https://ngdgabi.github.io/china-proof-materials/
 
 该工作流通过 `github-pages` 环境请求部署。地址会在这项任务于 `main` 上成功之后才可打开。
 
+首页有一张作者卡片，每个目录页和检查器共用页脚。两者都读取 `creator.json`。新增一种自愿支持方式，就是在 `support` 里加一个对象（`label`、`url`）。新增个人链接，就是在 `links` 里加一个对象。只显示文字的标识可以放进 `textIds`（`label`、`value`，可选 `lead`）。肖像文件是 `checker/web/creator/gabor-daniel-nagy.jpg`。改完这个文件后运行 `node scripts/build-site.mjs`，检查器里的副本才会跟上。
+
 指南中图的来源行是：Source: own editing with AI assistance.

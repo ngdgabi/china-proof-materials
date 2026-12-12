@@ -66,6 +66,8 @@ https://ngdgabi.github.io/china-proof-materials/
 
 The workflow asks GitHub to deploy with the `github-pages` environment. The address answers after that job has succeeded on `main`.
 
+The home page has a creator card, and every catalog page and the checker share a footer. Both read `creator.json`. A new voluntary support method is another object in `support` (`label`, `url`). A profile link is another object in `links`. An extra text-only id can go in `textIds` (`label`, `value`, optional `lead`). The portrait is `checker/web/creator/gabor-daniel-nagy.jpg`. Run `node scripts/build-site.mjs` after editing the file so the checker’s copy stays in step.
+
 ## Layout
 
 ```
@@ -80,6 +82,7 @@ checker/samples/           demonstration files
 checker/test/              node:test
 scripts/export_guides.py   Markdown to HTML, DOCX, PDF
 scripts/build-site.mjs     Pages assembly
+creator.json               creator card and footer (links, support)
 ```
 
 The diagram in the guide is marked: Source: own editing with AI assistance.
