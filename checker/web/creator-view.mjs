@@ -182,7 +182,9 @@ function channelHtml(item) {
 function avatarHtml(creator, lang, portraitSrc, eager) {
   const alt = pick(creator.text?.portraitAlt, lang) || identity(creator, lang).primary;
   const loading = eager ? "" : ` loading="lazy"`;
-  return `<span class="avatar"><img src="${escapeHtml(portraitSrc)}" alt="${escapeHtml(alt)}" width="200" height="200"${loading} onerror="this.remove()"><span class="monogram" aria-hidden="true">${escapeHtml(creator.monogram || "NGD")}</span></span>`;
+  const small = portraitSrc.includes("512.webp") ? portraitSrc.replace("512.webp", "256.webp") : "";
+  const srcset = small ? ` srcset="${escapeHtml(small)} 256w, ${escapeHtml(portraitSrc)} 512w" sizes="88px"` : "";
+  return `<span class="avatar"><img src="${escapeHtml(portraitSrc)}"${srcset} alt="${escapeHtml(alt)}" width="512" height="512"${loading} decoding="async" onerror="this.remove()"><span class="monogram" aria-hidden="true">${escapeHtml(creator.monogram || "NGD")}</span></span>`;
 }
 
 function tileHtml(slot, lang, pixels) {

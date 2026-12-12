@@ -19,7 +19,7 @@ test("creator.json is the checker footer data", () => {
   const disk = readFileSync(join(root, "checker", "web", "creator-data.js"), "utf8");
   assert.equal(disk, `export const CREATOR = ${JSON.stringify(creator, null, 2)};\n`);
   const index = readFileSync(join(root, "checker", "web", "index.html"), "utf8");
-  assert.ok(index.includes(creatorBlockHtml(creator, "en", "./creator/gabor-daniel-nagy.jpg", { here: "../../" })));
+  assert.ok(index.includes(creatorBlockHtml(creator, "en", "./creator/gabor-daniel-nagy-instagram-512.webp", { here: "../../" })));
   assert.ok(existsSync(join(root, creator.portrait)));
 });
 

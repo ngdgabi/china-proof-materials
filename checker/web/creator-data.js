@@ -2,7 +2,8 @@ export const CREATOR = {
   "name": "Dr. habil. Nagy Gábor Dániel",
   "internationalName": "Gábor Dániel Nagy",
   "monogram": "NGD",
-  "portrait": "checker/web/creator/gabor-daniel-nagy.jpg",
+  "portrait": "checker/web/creator/gabor-daniel-nagy-instagram-512.webp",
+  "portrait256": "checker/web/creator/gabor-daniel-nagy-instagram-256.webp",
   "profileSource": "https://arts.u-szeged.hu/vallastudomany/munkatarsak/dr-habil-nagy-gabor",
   "wechat": {
     "id": "sorkantir",
@@ -129,9 +130,9 @@ export const CREATOR = {
       "zh": "隐私声明"
     },
     "portraitAlt": {
-      "hu": "Dr. habil. Nagy Gábor Dániel portréja",
-      "en": "Portrait of Dr. habil. Gábor Dániel Nagy",
-      "zh": "Dr. habil. Nagy Gábor Dániel 肖像"
+      "hu": "Nagy Gábor Dániel portréja",
+      "en": "Portrait of Gábor Dániel Nagy",
+      "zh": "纳吉·加博尔·达尼埃尔的肖像"
     }
   }
 };

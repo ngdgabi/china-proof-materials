@@ -25,7 +25,7 @@ function syncCreatorFiles(creator) {
   );
   const indexPath = join(root, "checker", "web", "index.html");
   const html = readFileSync(indexPath, "utf8");
-  const block = creatorBlockHtml(creator, "en", "./creator/gabor-daniel-nagy.jpg", { here: "../../" });
+  const block = creatorBlockHtml(creator, "en", "./creator/gabor-daniel-nagy-instagram-512.webp", { here: "../../" });
   if (!html.includes("<!-- creator:begin -->") || !html.includes("<!-- creator:end -->")) {
     throw new Error("checker/web/index.html is missing creator mount markers");
   }
@@ -395,7 +395,7 @@ function shell({ lang, title, body, here, slug, legalId, footNote }) {
   const ui = UI[lang];
   const home = lang === "hu" ? `${here}index.html` : `${here}${LANGS.find((item) => item.id === lang).home}index.html`;
   if (!creatorData) throw new Error("creator.json was not loaded");
-  const block = creatorBlockHtml(creatorData, lang, `${here}checker/web/creator/gabor-daniel-nagy.jpg`, { here });
+  const block = creatorBlockHtml(creatorData, lang, `${here}checker/web/creator/gabor-daniel-nagy-instagram-512.webp`, { here });
   const legal = footNote ? `<div class="wrap legal">${footNote}</div>` : "";
   return `<!DOCTYPE html>
 <html lang="${LANGS.find((item) => item.id === lang).html}" data-theme="light">
@@ -425,13 +425,104 @@ ${body}
 `;
 }
 
+let mediaManifest = null;
+
+function loadMedia() {
+  if (!mediaManifest) {
+    mediaManifest = JSON.parse(readFileSync(join(root, "assets/catalog/manifest.json"), "utf8"));
+  }
+  return mediaManifest;
+}
+
+function webpSize(file) {
+  const buf = readFileSync(file);
+  const tag = buf.toString("ascii", 12, 16);
+  if (tag === "VP8X") return { width: 1 + buf.readUIntLE(24, 3), height: 1 + buf.readUIntLE(27, 3) };
+  if (tag === "VP8 ") return { width: buf.readUInt16LE(26) & 0x3fff, height: buf.readUInt16LE(28) & 0x3fff };
+  if (tag === "VP8L") {
+    const bits = buf.readUInt32LE(21);
+    return { width: (bits & 0x3fff) + 1, height: ((bits >> 14) & 0x3fff) + 1 };
+  }
+  return { width: 640, height: 480 };
+}
+
+function mediaItem(slug) {
+  return loadMedia().items.find((item) => item.slug === slug) || null;
+}
+
+function illusTag({ here, file, file2x, alt, eager, className }) {
+  const base = `${here}media/illustrations/`;
+  const dims = webpSize(join(root, "assets/catalog/illustrations", file));
+  let srcset = "";
+  if (file2x) {
+    const retina = webpSize(join(root, "assets/catalog/illustrations", file2x));
+    if (retina.width !== dims.width) {
+      srcset = ` srcset="${base}${file} ${dims.width}w, ${base}${file2x} ${retina.width}w" sizes="(max-width: 720px) 92vw, 300px"`;
+    }
+  }
+  const loading = eager ? "" : ` loading="lazy"`;
+  return `<img class="${className || "thumb"}" src="${base}${file}"${srcset} width="${dims.width}" height="${dims.height}" alt="${escapeHtml(alt)}"${loading} decoding="async">`;
+}
+
+function photoTag(photo, lang, here, className, eager) {
+  const file = photo.file.replace(/^photos\//, "");
+  const dims = webpSize(join(root, "assets/catalog/photos", file));
+  const loading = eager ? "" : ` loading="lazy"`;
+  return `<img class="${className || "photo"}" src="${here}media/photos/${file}" width="${dims.width}" height="${dims.height}" alt="${escapeHtml(photo.alt[lang])}"${loading} decoding="async">`;
+}
+
+function creditLine(photo, lang) {
+  const labels = {
+    hu: ["Fotó", "forrás"],
+    en: ["Photo", "source"],
+    zh: ["照片", "来源"],
+  }[lang];
+  return `<li>${labels[0]}: ${escapeHtml(photo.photographer)}, <a href="${escapeHtml(photo.licenceUrl)}" rel="noopener">${escapeHtml(photo.licence)}</a>, <a href="${escapeHtml(photo.sourceUrl)}" rel="noopener">${labels[1]}</a></li>`;
+}
+
+function homeVisuals(lang, here) {
+  const media = loadMedia();
+  const header = media.headerImages["app-a"];
+  const byId = Object.fromEntries(media.photos.map((photo) => [photo.id, photo]));
+  const collage = ["mountains", "tea", "lattice"].map((id) => byId[id]);
+  const strip = [
+    ["reading", "lattice"],
+    ["regulation", "mountains"],
+    ["content", "bamboo"],
+    ["practice", "tea"],
+    ["appendix", "guilin"],
+  ];
+  const collageHtml = `<div class="hero-collage">
+    ${illusTag({ here, file: header.file, file2x: header.file2x, alt: header.alt[lang], eager: true, className: "hero-illu", width: 1280, height: 720 })}
+    ${photoTag(collage[0], lang, here, "shot shot-mountains", true)}
+    ${photoTag(collage[1], lang, here, "shot shot-tea", true)}
+    ${photoTag(collage[2], lang, here, "shot shot-lattice", true)}
+  </div>`;
+  const stripHtml = `<div class="photo-strip">${strip.map(([cat, id]) => `<figure data-photo="${id}">${photoTag(byId[id], lang, here, "strip-photo", true)}<figcaption>${escapeHtml(UI[lang].cats[cat])}</figcaption></figure>`).join("")}</div>`;
+  const credits = `<section class="media-credits">
+    <p class="illus-credit">${escapeHtml(media.credit[lang])}</p>
+    <p>${escapeHtml(media.photoCreditNote[lang])}</p>
+    <ul>${media.photos.map((photo) => creditLine(photo, lang)).join("")}</ul>
+  </section>`;
+  return { collageHtml, stripHtml, credits };
+}
+
+function cardFigure(slug, lang, here, href) {
+  const item = mediaItem(slug);
+  if (!item) return "";
+  return `<a class="card-figure" href="${href}">${illusTag({ here, file: item.image, file2x: item.image2x, alt: item.alt[lang], className: "thumb" })}</a>`;
+}
+
 function catalogPage(lang, guide, items, extra) {
   const ui = UI[lang];
   const bits = prefaceBits(guide.preface);
+  const here = lang === "hu" ? "" : "../";
+  const visuals = homeVisuals(lang, here);
   const cards = [...items, ...extra].map((item) => {
     const formats = item.formats.join(",");
     const href = item.href;
     return `<article class="card" data-item data-cat="${item.cat}" data-formats="${formats}" data-search="${escapeHtml(`${item.title} ${item.description} ${ui.cats[item.cat]}`)}">
+      ${cardFigure(item.id, lang, here, href)}
       <p class="kicker">${escapeHtml(ui.cats[item.cat])}</p>
       <h2><a href="${href}">${escapeHtml(item.title)}</a></h2>
       <p class="desc">${escapeHtml(item.description)}</p>
@@ -441,8 +532,7 @@ function catalogPage(lang, guide, items, extra) {
       </div>
     </article>`;
   }).join("\n");
-  const here = lang === "hu" ? "" : "../";
-  const lead = creatorCardHtml(creatorData, lang, `${here}checker/web/creator/gabor-daniel-nagy.jpg`);
+  const lead = creatorCardHtml(creatorData, lang, `${here}checker/web/creator/gabor-daniel-nagy-instagram-512.webp`);
   const catButtons = ["all", ...new Set(["creator", ...items.map((item) => item.cat), ...extra.map((item) => item.cat)])].map((cat) => {
     const label = cat === "all" ? ui.all : ui.cats[cat];
     const pressed = cat === "all" ? "true" : "false";
@@ -454,10 +544,15 @@ function catalogPage(lang, guide, items, extra) {
   }).join("");
   const body = `<main id="content">
   <div class="wrap hero">
-    <h1>${escapeHtml(bits.title)}</h1>
-    <p class="dek">${inlineHtml(bits.dek)}</p>
-    <p class="meta">${inlineHtml(bits.note)}</p>
-    <p class="meta">${bits.meta.map((line) => escapeHtml(line)).join(" · ")}</p>
+    <div class="hero-layout">
+      <div class="hero-copy">
+        <h1>${escapeHtml(bits.title)}</h1>
+        <p class="dek">${inlineHtml(bits.dek)}</p>
+        <p class="meta">${inlineHtml(bits.note)}</p>
+        <p class="meta">${bits.meta.map((line) => escapeHtml(line)).join(" · ")}</p>
+      </div>
+      ${visuals.collageHtml}
+    </div>
     <div class="tools">
       <label class="group-label" for="catalog-search">${escapeHtml(ui.searchLabel)}</label>
       <input class="search" id="catalog-search" type="search" placeholder="${escapeHtml(ui.search)}">
@@ -465,11 +560,13 @@ function catalogPage(lang, guide, items, extra) {
       <div class="chips" role="group" aria-label="${escapeHtml(ui.format)}"><span class="group-label">${escapeHtml(ui.format)}</span>${formatButtons}</div>
     </div>
   </div>
+  <div class="wrap">${visuals.stripHtml}</div>
   <div class="wrap grid" data-catalog>
     ${lead}
     ${cards}
   </div>
   <p class="wrap empty" id="catalog-empty" hidden>${escapeHtml(ui.empty)}</p>
+  <div class="wrap">${visuals.credits}</div>
 </main>
 <script src="${here}assets/catalog.js"></script>`;
   const footNote = `<p>${escapeHtml(bits.meta[0] || "")}</p><p>${inlineHtml(bits.note)}</p>`;
@@ -494,16 +591,25 @@ function detailPage(lang, item, homeHref, exportPrefix) {
     <a href="${exportPrefix}exports/${lang}/GUIDE.pdf">${escapeHtml(ui.pdf)}</a>
     <a href="${exportPrefix}exports/${lang}/GUIDE.docx">${escapeHtml(ui.docx)}</a>
   </div>`;
+  const here = exportPrefix;
+  const bannerItem = mediaItem(item.id);
+  const header = item.id === "app-a" ? loadMedia().headerImages["app-a"] : null;
+  const banner = header
+    ? illusTag({ here, file: header.file, file2x: header.file2x, alt: header.alt[lang], eager: true, className: "detail-hero" })
+    : bannerItem
+      ? illusTag({ here, file: bannerItem.image, file2x: bannerItem.image2x, alt: bannerItem.alt[lang], eager: true, className: "detail-hero" })
+      : "";
+  const credit = loadMedia().credit[lang];
   const body = `<main id="content" class="wrap article">
     <article class="prose">
       <p class="crumbs"><a href="${homeHref}">${escapeHtml(ui.home)}</a> · ${escapeHtml(ui.cats[item.cat])}</p>
+      ${banner ? `<figure class="detail-figure">${banner}<figcaption class="illus-credit">${escapeHtml(credit)}</figcaption></figure>` : ""}
       <h1 id="${anchor(item.rawTitle)}">${inlineHtml(item.rawTitle)}</h1>
       ${downloads}
       ${htmlBits.join("\n")}
     </article>
     <aside class="toc"><h2>${escapeHtml(ui.toc)}</h2>${toc.join("")}</aside>
   </main>`;
-  const here = exportPrefix;
   return shell({ lang, title: plain(item.rawTitle), body, here, slug: item.id });
 }
 
@@ -561,6 +667,9 @@ function build(options = {}) {
   cpSync(join(root, "exports"), join(out, "exports"), { recursive: true });
   cpSync(join(root, "checker", "web"), join(out, "checker", "web"), { recursive: true });
   cpSync(join(root, "checker", "engine"), join(out, "checker", "engine"), { recursive: true });
+  cpSync(join(root, "assets", "catalog", "illustrations"), join(out, "media", "illustrations"), { recursive: true });
+  cpSync(join(root, "assets", "catalog", "photos"), join(out, "media", "photos"), { recursive: true });
+  cpSync(join(root, "assets", "catalog", "creator"), join(out, "media", "creator"), { recursive: true });
 
   const guides = LANGS.map((lang) => {
     const parsed = splitGuide(readFileSync(join(root, lang.file), "utf8"));

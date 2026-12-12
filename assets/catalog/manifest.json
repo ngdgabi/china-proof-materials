@@ -1,0 +1,748 @@
+{
+  "version": 3,
+  "generated": "2026-12-12",
+  "credit": {
+    "hu": "Illusztrációk: saját szerkesztés MI segítségével",
+    "en": "Illustrations: own editing with AI assistance",
+    "zh": "插图：自行编辑，人工智能协助"
+  },
+  "thumbnailSize": "640x480 (4:3); @2x = 1152x864 (native)",
+  "headerImages": {
+    "app-a": {
+      "file": "illus_header.webp",
+      "file2x": "illus_header@2x.webp",
+      "size": "1280x720 (native)",
+      "alt": {
+        "hu": "Tusrajzú hegyek ködben, teljes egészében látható rácsos ablakkerettel és egyszerű piros pecsétes üres papírlappal",
+        "en": "Ink-wash mountains in mist with a fully visible lattice window frame and a blank sheet of paper bearing a plain red seal",
+        "zh": "薄雾中的水墨山峦，配有完整可见的花窗格和盖有素净红色印章的空白纸"
+      }
+    }
+  },
+  "creatorPortrait": {
+    "file": "../creator/gabor-daniel-nagy-instagram-512.webp",
+    "file256": "../creator/gabor-daniel-nagy-instagram-256.webp",
+    "source": "public Instagram profile picture, instagram.com/ngd123",
+    "alt": {
+      "hu": "Nagy Gábor Dániel portréja",
+      "en": "Portrait of Gábor Dániel Nagy",
+      "zh": "纳吉·加博尔·达尼埃尔的肖像"
+    }
+  },
+  "items": [
+    {
+      "id": 1,
+      "slug": "s0",
+      "title": {
+        "hu": "0. Hogyan olvassuk",
+        "en": "0. How to read this guide",
+        "zh": "0. 怎样阅读"
+      },
+      "image": "illus_s0.webp",
+      "image2x": "illus_s0@2x.webp",
+      "alt": {
+        "hu": "Nyitott könyv és tekercs egy teáscsésze mellett, halvány tusrajzú hegyekkel",
+        "en": "An open book and a scroll beside a teacup, with faint ink-wash mountains",
+        "zh": "摊开的书和卷轴，旁边有一只茶杯，远处是淡淡的水墨山峦"
+      }
+    },
+    {
+      "id": 2,
+      "slug": "s1",
+      "title": {
+        "hu": "1. Mikor számít bármi is",
+        "en": "1. When any of this matters",
+        "zh": "1. 什么时候这些事才重要"
+      },
+      "image": "illus_s1.webp",
+      "image2x": "illus_s1@2x.webp",
+      "alt": {
+        "hu": "Két egymásra csúszó üres papírlap tusrajzú hegyek előtt",
+        "en": "Two overlapping blank sheets of paper in front of ink-wash mountains",
+        "zh": "水墨山峦前两张相互叠放的空白纸"
+      }
+    },
+    {
+      "id": 3,
+      "slug": "s2",
+      "title": {
+        "hu": "2. A szabályozási réteg",
+        "en": "2. The regulatory layer",
+        "zh": "2. 监管层"
+      },
+      "image": "illus_s2.webp",
+      "image2x": "illus_s2@2x.webp",
+      "alt": {
+        "hu": "Rácsos ablakkeret egy kis tekerccsel, tusrajzú felhőkkel",
+        "en": "A lattice window frame with a small scroll and ink-wash clouds",
+        "zh": "花窗格与一卷小卷轴，配以水墨云纹"
+      }
+    },
+    {
+      "id": 4,
+      "slug": "s2-1",
+      "title": {
+        "hu": "2.1 Generatív mesterséges intelligencia",
+        "en": "2.1 Generative artificial intelligence",
+        "zh": "2.1 生成式人工智能"
+      },
+      "image": "illus_s2-1.webp",
+      "image2x": "illus_s2-1@2x.webp",
+      "alt": {
+        "hu": "Ecset egy kerek tuskövön, mellette üres papírlap",
+        "en": "A brush pen resting on a round ink stone beside a blank sheet of paper",
+        "zh": "一支毛笔搁在圆形砚台上，旁边是一张空白纸"
+      }
+    },
+    {
+      "id": 5,
+      "slug": "s2-2",
+      "title": {
+        "hu": "2.2 Az AI által előállított és szintetikus tartalom jelölése",
+        "en": "2.2 Labeling of AI-generated and synthetic content",
+        "zh": "2.2 人工智能生成合成内容的标识"
+      },
+      "image": "illus_s2-2.webp",
+      "image2x": "illus_s2-2@2x.webp",
+      "alt": {
+        "hu": "Üres papírlap egy egyszerű piros négyzetes pecséttel, mellette ecset",
+        "en": "A blank sheet of paper with one plain red square seal, beside a brush pen",
+        "zh": "一张空白纸，角上有一枚素净的红色方印，旁边有一支毛笔"
+      }
+    },
+    {
+      "id": 6,
+      "slug": "s2-3",
+      "title": {
+        "hu": "2.3 Algoritmusok és mély szintézis",
+        "en": "2.3 Algorithms and deep synthesis",
+        "zh": "2.3 算法与深度合成"
+      },
+      "image": "illus_s2-3.webp",
+      "image2x": "illus_s2-3@2x.webp",
+      "alt": {
+        "hu": "Lágy, ecsettel rajzolt felhőminták",
+        "en": "Soft cloud scrolls drawn with brush strokes",
+        "zh": "用笔触画出的柔和云纹"
+      }
+    },
+    {
+      "id": 7,
+      "slug": "s2-4",
+      "title": {
+        "hu": "2.4 Hálózati információtartalom",
+        "en": "2.4 Online information content",
+        "zh": "2.4 网络信息内容"
+      },
+      "image": "illus_s2-4.webp",
+      "image2x": "illus_s2-4@2x.webp",
+      "alt": {
+        "hu": "Üres papírlap pontokból és vékony vonalakból álló hálózattal",
+        "en": "A blank sheet of paper with a network of dots and thin lines",
+        "zh": "一张空白纸上有由点和细线组成的网络"
+      }
+    },
+    {
+      "id": 8,
+      "slug": "s2-5",
+      "title": {
+        "hu": "2.5 Személyes adat, adat és hálózat",
+        "en": "2.5 Personal information, data, and the network",
+        "zh": "2.5 个人信息、数据与网络"
+      },
+      "image": "illus_s2-5.webp",
+      "image2x": "illus_s2-5@2x.webp",
+      "alt": {
+        "hu": "Kulcs és lakat tusrajzú hegyek előtt",
+        "en": "A key and a padlock in front of ink-wash mountains",
+        "zh": "水墨山峦前的钥匙和挂锁"
+      }
+    },
+    {
+      "id": 9,
+      "slug": "s2-6",
+      "title": {
+        "hu": "2.6 Térképek és határok",
+        "en": "2.6 Maps and borders",
+        "zh": "2.6 地图与边界"
+      },
+      "image": "illus_s2-6.webp",
+      "image2x": "illus_s2-6@2x.webp",
+      "alt": {
+        "hu": "Összehajtott üres papírtérkép iránytűrózsával és tekerccsel",
+        "en": "A folded blank paper map with a compass rose and a scroll",
+        "zh": "一张折起的空白纸质地图，带有罗盘图案，旁边有卷轴"
+      }
+    },
+    {
+      "id": 10,
+      "slug": "s2-7",
+      "title": {
+        "hu": "2.7 Virtuális valuta",
+        "en": "2.7 Virtual currency",
+        "zh": "2.7 虚拟货币"
+      },
+      "image": "illus_s2-7.webp",
+      "image2x": "illus_s2-7@2x.webp",
+      "alt": {
+        "hu": "Néhány sima, jelöletlen kerek érme egy üres boríték mellett",
+        "en": "A few plain unmarked round coins beside a blank envelope",
+        "zh": "几枚素净无字的圆形硬币，旁边有一个空白信封"
+      }
+    },
+    {
+      "id": 11,
+      "slug": "s2-8",
+      "title": {
+        "hu": "2.8 Nyilvántartás, és hogy hol fut az oldal",
+        "en": "2.8 Filing, and where a site is hosted",
+        "zh": "2.8 备案，以及网站放在哪里"
+      },
+      "image": "illus_s2-8.webp",
+      "image2x": "illus_s2-8@2x.webp",
+      "alt": {
+        "hu": "Kis pavilon ívelt tetővel, mellette üres kötött könyv",
+        "en": "A small pavilion with a curved roof beside a blank bound book",
+        "zh": "一座带弧形屋顶的小亭，旁边有一本空白的线装书"
+      }
+    },
+    {
+      "id": 12,
+      "slug": "s2-9",
+      "title": {
+        "hu": "2.9 Szolgáltatások, amelyek nem biztos, hogy betöltődnek",
+        "en": "2.9 Services that may not load",
+        "zh": "2.9 未必打得开的服务"
+      },
+      "image": "illus_s2-9.webp",
+      "image2x": "illus_s2-9@2x.webp",
+      "alt": {
+        "hu": "Üres papírlap pontozott ösvénnyel, amely egy kis csukott ajtóhoz vezet",
+        "en": "A blank sheet with a dotted path leading to a small closed door",
+        "zh": "一张空白纸，上面有通往一扇小门的点状小径"
+      }
+    },
+    {
+      "id": 13,
+      "slug": "s3",
+      "title": {
+        "hu": "3. A tartalmi érzékenység rétege",
+        "en": "3. The content-sensitivity layer",
+        "zh": "3. 内容敏感性一层"
+      },
+      "image": "illus_s3.webp",
+      "image2x": "illus_s3@2x.webp",
+      "alt": {
+        "hu": "Bambuszszárak egy üres papírlap mellett",
+        "en": "Bamboo stalks beside a blank sheet of paper",
+        "zh": "几竿竹子，旁边是一张空白纸"
+      }
+    },
+    {
+      "id": 14,
+      "slug": "s3-1",
+      "title": {
+        "hu": "3.1 Helyek, események és szervezetek, amelyek átnézést vonnak",
+        "en": "3.1 Places, events, and organisations that draw review",
+        "zh": "3.1 会引出审看的地方、事件和组织"
+      },
+      "image": "illus_s3-1.webp",
+      "image2x": "illus_s3-1@2x.webp",
+      "alt": {
+        "hu": "Tusrajzú hegycsúcsok, köztük kis papírlámpásokkal",
+        "en": "Ink-wash mountain peaks with small paper lanterns between them",
+        "zh": "水墨山峰之间点缀着小纸灯笼"
+      }
+    },
+    {
+      "id": 15,
+      "slug": "s3-2",
+      "title": {
+        "hu": "3.2 Vezetés",
+        "en": "3.2 Leadership",
+        "zh": "3.2 领导人"
+      },
+      "image": "illus_s3-2.webp",
+      "image2x": "illus_s3-2@2x.webp",
+      "alt": {
+        "hu": "Magas, üres függőleges tekercs, mellette ecset",
+        "en": "A tall blank vertical scroll beside a brush",
+        "zh": "一幅空白的竖式卷轴，旁边有一支毛笔"
+      }
+    },
+    {
+      "id": 16,
+      "slug": "s3-3",
+      "title": {
+        "hu": "3.3 Vallás",
+        "en": "3.3 Religion",
+        "zh": "3.3 宗教"
+      },
+      "image": "illus_s3-3.webp",
+      "image2x": "illus_s3-3@2x.webp",
+      "alt": {
+        "hu": "Kis kerek füstölő vékony füstcsíkkal, mellette lótuszbimbó és teáscsésze",
+        "en": "A small round incense burner with a thin wisp of smoke, beside a lotus bud and a teacup",
+        "zh": "一只小圆香炉升起细细的烟，旁边有莲花苞和茶杯"
+      }
+    },
+    {
+      "id": 17,
+      "slug": "s3-4",
+      "title": {
+        "hu": "3.4 A 9. számú dokumentumként ismert 2013-as közlemény keretei",
+        "en": "3.4 Framings named in the 2013 communiqué known as Document 9",
+        "zh": "3.4 被称为9号文件的2013年通报中的框架"
+      },
+      "image": "illus_s3-4.webp",
+      "image2x": "illus_s3-4@2x.webp",
+      "alt": {
+        "hu": "Zsinórral átkötött üres papírköteg és egy egyszerű piros pecsét",
+        "en": "A tied bundle of blank papers and one plain red seal",
+        "zh": "一捆用绳扎好的空白纸和一枚素净的红色印章"
+      }
+    },
+    {
+      "id": 18,
+      "slug": "s3-5",
+      "title": {
+        "hu": "3.5 Államellenes megfogalmazás, és a „kivonulás”",
+        "en": "3.5 Anti-state wording, and “exit”",
+        "zh": "3.5 法律点名的危害政权表述，以及“退出”"
+      },
+      "image": "illus_s3-5.webp",
+      "image2x": "illus_s3-5@2x.webp",
+      "alt": {
+        "hu": "Kanyargó ösvény, amely a ködös tusrajzú hegyek felé vezet, az elején egy kis lámpással",
+        "en": "A winding path leading into misty ink mountains, with a small lantern at its start",
+        "zh": "一条蜿蜒的小径通向薄雾中的水墨山峦，起点处有一盏小灯笼"
+      }
+    },
+    {
+      "id": 19,
+      "slug": "s3-6",
+      "title": {
+        "hu": "3.6 Amit ez a réteg nem mond",
+        "en": "3.6 What this layer does not say",
+        "zh": "3.6 这一层不说什么"
+      },
+      "image": "illus_s3-6.webp",
+      "image2x": "illus_s3-6@2x.webp",
+      "alt": {
+        "hu": "Nyitott üres könyv",
+        "en": "An open blank book",
+        "zh": "一本摊开的空白书"
+      }
+    },
+    {
+      "id": 20,
+      "slug": "s4",
+      "title": {
+        "hu": "4. Ellenőrzőlista bármely anyaghoz",
+        "en": "4. A checklist for any material",
+        "zh": "4. 适用于任何材料的清单"
+      },
+      "image": "illus_s4.webp",
+      "image2x": "illus_s4@2x.webp",
+      "alt": {
+        "hu": "Üres ellenőrzőlista ecsettel rajzolt pipákkal, mellette ecset és teáscsésze",
+        "en": "A blank checklist with brush-drawn check marks, beside a brush pen and a teacup",
+        "zh": "一张空白清单，上面有毛笔勾出的对勾，旁边有毛笔和茶杯"
+      }
+    },
+    {
+      "id": 21,
+      "slug": "s5",
+      "title": {
+        "hu": "5. Javasolt javítások",
+        "en": "5. Recommended fixes",
+        "zh": "5. 建议的改法"
+      },
+      "image": "illus_s5.webp",
+      "image2x": "illus_s5@2x.webp",
+      "alt": {
+        "hu": "Ecset egy sima vonalat húz egy üres papírlapra, mellette teáscsésze",
+        "en": "A brush pen drawing a smooth stroke on a blank sheet, beside a teacup",
+        "zh": "一支毛笔在空白纸上画出平滑的一笔，旁边有茶杯"
+      }
+    },
+    {
+      "id": 22,
+      "slug": "s6",
+      "title": {
+        "hu": "6. Amit az ellenőrző csinál",
+        "en": "6. What the checker does",
+        "zh": "6. 检查器做什么"
+      },
+      "image": "illus_s6.webp",
+      "image2x": "illus_s6@2x.webp",
+      "alt": {
+        "hu": "Nagyító egy hálózati mintás üres papírlap felett, mellette kulcs",
+        "en": "A magnifying glass over a blank sheet with a network pattern, and a key",
+        "zh": "放大镜置于带网络纹样的空白纸上，旁边有一把钥匙"
+      }
+    },
+    {
+      "id": 23,
+      "slug": "s7",
+      "title": {
+        "hu": "7. Források",
+        "en": "7. Sources",
+        "zh": "7. 来源"
+      },
+      "image": "illus_s7.webp",
+      "image2x": "illus_s7@2x.webp",
+      "alt": {
+        "hu": "Kötött könyvek és átkötött tekercsek halma bambusz könyvjelzővel",
+        "en": "A stack of bound books and tied scrolls with a bamboo bookmark",
+        "zh": "一摞线装书和扎好的卷轴，配有竹制书签"
+      }
+    },
+    {
+      "id": 24,
+      "slug": "s8",
+      "title": {
+        "hu": "8. Ami bizonytalan marad",
+        "en": "8. What remains uncertain",
+        "zh": "8. 仍然不确定的地方"
+      },
+      "image": "illus_s8.webp",
+      "image2x": "illus_s8@2x.webp",
+      "alt": {
+        "hu": "Ködbe burkolt tusrajzú hegyek, egy kis világító papírlámpással",
+        "en": "Ink-wash mountains wrapped in mist, with a small glowing paper lantern",
+        "zh": "薄雾笼罩的水墨山峦，配有一盏发光的小纸灯笼"
+      }
+    },
+    {
+      "id": 25,
+      "slug": "app-a",
+      "title": {
+        "hu": "A. függelék. A beszámolt 2013-as közlemény (9. számú dokumentum)",
+        "en": "Appendix A. The reported 2013 communiqué (Document 9)",
+        "zh": "附录 A. 所报道的2013年通报（9号文件）"
+      },
+      "image": "illus_app-a.webp",
+      "image2x": "illus_app-a@2x.webp",
+      "alt": {
+        "hu": "Öregített üres papírlap egyszerű piros pecséttel, tusrajzú hegyek előtt",
+        "en": "An aged blank sheet of paper with a plain red seal, in front of ink-wash mountains",
+        "zh": "一张做旧的空白纸，盖有素净的红色印章，背景是水墨山峦"
+      }
+    },
+    {
+      "id": 26,
+      "slug": "app-b",
+      "title": {
+        "hu": "B. függelék. Amit a GreatFire 2026. december 12-én közölt",
+        "en": "Appendix B. What GreatFire reported on 12 December 2026",
+        "zh": "附录 B. GreatFire 在2026年12月12日所显示的内容"
+      },
+      "image": "illus_app-b.webp",
+      "image2x": "illus_app-b@2x.webp",
+      "alt": {
+        "hu": "Teáscsésze és egy üres papírlap pontokból álló ráccsal",
+        "en": "A teacup and a blank sheet of paper with a grid of dots",
+        "zh": "一只茶杯和一张带点阵的空白纸"
+      }
+    },
+    {
+      "id": 27,
+      "slug": "app-c",
+      "title": {
+        "hu": "C. függelék. Amit a hivatalos szövegek a nemzetközi hálózatba kapcsolásról és a hálózati információról mondanak",
+        "en": "Appendix C. What official texts say about international networking and network information",
+        "zh": "附录 C. 官方文本对国际联网和网络信息所说的话"
+      },
+      "image": "illus_app-c.webp",
+      "image2x": "illus_app-c@2x.webp",
+      "alt": {
+        "hu": "Üres kötött könyvecskék halma, mögötte rácsos ablak",
+        "en": "A stack of blank bound booklets with a lattice window behind",
+        "zh": "一摞空白的线装小册子，后面是花窗格"
+      }
+    },
+    {
+      "id": 28,
+      "slug": "s9",
+      "title": {
+        "hu": "9. Közzététel",
+        "en": "9. Disclosure",
+        "zh": "9. 说明"
+      },
+      "image": "illus_s9.webp",
+      "image2x": "illus_s9@2x.webp",
+      "alt": {
+        "hu": "Borítékból kiemelkedő üres papírlap, mellette egyszerű piros pecsét",
+        "en": "A blank sheet emerging from an envelope, beside a plain red seal",
+        "zh": "一张空白纸从信封中露出，旁边有一枚素净的红色印章"
+      }
+    },
+    {
+      "id": 29,
+      "slug": "checker",
+      "title": {
+        "hu": "6. Amit az ellenőrző csinál",
+        "en": "6. What the checker does",
+        "zh": "6. 检查器做什么"
+      },
+      "image": "illus_checker.webp",
+      "image2x": "illus_checker@2x.webp",
+      "alt": {
+        "hu": "Nagyító egy üres papírlap felett",
+        "en": "A magnifying glass over a blank sheet of paper",
+        "zh": "放大镜置于一张空白纸上"
+      }
+    },
+    {
+      "id": 30,
+      "slug": "downloads",
+      "title": {
+        "hu": "Letöltések",
+        "en": "Downloads",
+        "zh": "下载"
+      },
+      "image": "illus_downloads.webp",
+      "image2x": "illus_downloads@2x.webp",
+      "alt": {
+        "hu": "Papírtekercs lefelé mutató nyíllal egy dokumentumdoboz fölött",
+        "en": "A paper scroll with a downward arrow above a document box",
+        "zh": "卷轴上方的向下箭头与文件盒"
+      }
+    }
+  ],
+  "logos": [
+    {
+      "id": "academia",
+      "monochrome": "logos/academia.svg",
+      "monochromeFill": "#1c1914 (ink token; in Figma bound to color/ink, or accent-ink on primary buttons)",
+      "brand": "logos/academia_brand.svg",
+      "source": "https://cdn.simpleicons.org/academia",
+      "licence": "CC0-1.0",
+      "note": "Simple Icons (simpleicons.org), CC0 1.0; trademarks belong to their owners",
+      "displaySize": "16–20 px"
+    },
+    {
+      "id": "linkedin",
+      "monochrome": "logos/linkedin.svg",
+      "monochromeFill": "#1c1914 (ink token; in Figma bound to color/ink, or accent-ink on primary buttons)",
+      "brand": "logos/linkedin_brand.svg",
+      "source": "https://cdn.jsdelivr.net/npm/simple-icons@13.0.0/icons/linkedin.svg",
+      "licence": "CC0-1.0",
+      "note": "Simple Icons (simpleicons.org), CC0 1.0; trademarks belong to their owners; LinkedIn was removed from the current Simple Icons CDN, taken from simple-icons 13.0.0",
+      "displaySize": "16–20 px"
+    },
+    {
+      "id": "facebook",
+      "monochrome": "logos/facebook.svg",
+      "monochromeFill": "#1c1914 (ink token; in Figma bound to color/ink, or accent-ink on primary buttons)",
+      "brand": "logos/facebook_brand.svg",
+      "source": "https://cdn.simpleicons.org/facebook",
+      "licence": "CC0-1.0",
+      "note": "Simple Icons (simpleicons.org), CC0 1.0; trademarks belong to their owners",
+      "displaySize": "16–20 px"
+    },
+    {
+      "id": "instagram",
+      "monochrome": "logos/instagram.svg",
+      "monochromeFill": "#1c1914 (ink token; in Figma bound to color/ink, or accent-ink on primary buttons)",
+      "brand": "logos/instagram_brand.svg",
+      "source": "https://cdn.simpleicons.org/instagram",
+      "licence": "CC0-1.0",
+      "note": "Simple Icons (simpleicons.org), CC0 1.0; trademarks belong to their owners",
+      "displaySize": "16–20 px"
+    },
+    {
+      "id": "x",
+      "monochrome": "logos/x.svg",
+      "monochromeFill": "#1c1914 (ink token; in Figma bound to color/ink, or accent-ink on primary buttons)",
+      "brand": "logos/x_brand.svg",
+      "source": "https://cdn.simpleicons.org/x",
+      "licence": "CC0-1.0",
+      "note": "Simple Icons (simpleicons.org), CC0 1.0; trademarks belong to their owners",
+      "displaySize": "16–20 px"
+    },
+    {
+      "id": "github",
+      "monochrome": "logos/github.svg",
+      "monochromeFill": "#1c1914 (ink token; in Figma bound to color/ink, or accent-ink on primary buttons)",
+      "brand": "logos/github_brand.svg",
+      "source": "https://cdn.simpleicons.org/github",
+      "licence": "CC0-1.0",
+      "note": "Simple Icons (simpleicons.org), CC0 1.0; trademarks belong to their owners",
+      "displaySize": "16–20 px"
+    },
+    {
+      "id": "paypal",
+      "monochrome": "logos/paypal.svg",
+      "monochromeFill": "#1c1914 (ink token; in Figma bound to color/ink, or accent-ink on primary buttons)",
+      "brand": "logos/paypal_brand.svg",
+      "source": "https://cdn.simpleicons.org/paypal",
+      "licence": "CC0-1.0",
+      "note": "Simple Icons (simpleicons.org), CC0 1.0; trademarks belong to their owners",
+      "displaySize": "16–20 px"
+    },
+    {
+      "id": "revolut",
+      "monochrome": "logos/revolut.svg",
+      "monochromeFill": "#1c1914 (ink token; in Figma bound to color/ink, or accent-ink on primary buttons)",
+      "brand": "logos/revolut_brand.svg",
+      "source": "https://cdn.simpleicons.org/revolut",
+      "licence": "CC0-1.0",
+      "note": "Simple Icons (simpleicons.org), CC0 1.0; trademarks belong to their owners",
+      "displaySize": "16–20 px"
+    },
+    {
+      "id": "alipay",
+      "monochrome": "logos/alipay.svg",
+      "monochromeFill": "#1c1914 (ink token; in Figma bound to color/ink, or accent-ink on primary buttons)",
+      "brand": "logos/alipay_brand.svg",
+      "source": "https://cdn.simpleicons.org/alipay",
+      "licence": "CC0-1.0",
+      "note": "Simple Icons (simpleicons.org), CC0 1.0; trademarks belong to their owners",
+      "displaySize": "16–20 px"
+    },
+    {
+      "id": "stripe",
+      "monochrome": "logos/stripe.svg",
+      "monochromeFill": "#1c1914 (ink token; in Figma bound to color/ink, or accent-ink on primary buttons)",
+      "brand": "logos/stripe_brand.svg",
+      "source": "https://cdn.simpleicons.org/stripe",
+      "licence": "CC0-1.0",
+      "note": "Simple Icons (simpleicons.org), CC0 1.0; trademarks belong to their owners",
+      "displaySize": "16–20 px"
+    },
+    {
+      "id": "wechat",
+      "monochrome": "logos/wechat.svg",
+      "monochromeFill": "#1c1914 (ink token; in Figma bound to color/ink, or accent-ink on primary buttons)",
+      "brand": "logos/wechat_brand.svg",
+      "source": "https://cdn.simpleicons.org/wechat",
+      "licence": "CC0-1.0",
+      "note": "Simple Icons (simpleicons.org), CC0 1.0; trademarks belong to their owners",
+      "displaySize": "16–20 px"
+    }
+  ],
+  "photos": [
+    {
+      "id": "bamboo",
+      "file": "photos/photo_bamboo.webp",
+      "title": "File:Bamboo Forest, Arashiyama, Kyoto, Japan.jpg",
+      "photographer": "Basile Morin",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bamboo_Forest,_Arashiyama,_Kyoto,_Japan.jpg",
+      "repository": "Wikimedia Commons (Unsplash/Pexels were not reachable from the box)",
+      "usedAs": "section image · Tartalom",
+      "modifications": "resized/cropped for display",
+      "alt": {
+        "hu": "Bambuszliget",
+        "en": "Bamboo forest",
+        "zh": "竹林"
+      }
+    },
+    {
+      "id": "guilin",
+      "file": "photos/photo_guilin.webp",
+      "title": "File:Guilin landscape.jpg",
+      "photographer": "走路的鱼",
+      "licence": "CC BY-SA 3.0 cn",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/cn/deed.en",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Guilin_landscape.jpg",
+      "repository": "Wikimedia Commons (Unsplash/Pexels were not reachable from the box)",
+      "usedAs": "section image · Függelék",
+      "modifications": "resized/cropped for display",
+      "alt": {
+        "hu": "Táj Kujlin közelében",
+        "en": "Landscape near Guilin",
+        "zh": "桂林山水"
+      }
+    },
+    {
+      "id": "lattice",
+      "file": "photos/photo_lattice.webp",
+      "title": "File:Lattice window (5811985050).jpg",
+      "photographer": "Caitriana Nicholson from 北京 ~ Beijing, 中国 ~ China",
+      "licence": "CC BY-SA 2.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lattice_window_(5811985050).jpg",
+      "repository": "Wikimedia Commons (Unsplash/Pexels were not reachable from the box)",
+      "usedAs": "section image · Olvasás; hero collage (desktop)",
+      "modifications": "resized/cropped for display",
+      "alt": {
+        "hu": "Rácsos ablak",
+        "en": "Lattice window",
+        "zh": "花窗"
+      }
+    },
+    {
+      "id": "tea",
+      "file": "photos/photo_tea.webp",
+      "title": "File:Longjing tea steeping in gaiwan.jpg",
+      "photographer": "Difference engine",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Longjing_tea_steeping_in_gaiwan.jpg",
+      "repository": "Wikimedia Commons (Unsplash/Pexels were not reachable from the box)",
+      "usedAs": "hero collage; section image · Gyakorlat; checker header",
+      "modifications": "resized/cropped for display",
+      "alt": {
+        "hu": "Longjing tea csészében",
+        "en": "Longjing tea steeping in a gaiwan",
+        "zh": "盖碗中的龙井茶"
+      }
+    },
+    {
+      "id": "mountains",
+      "file": "photos/photo_mountains.webp",
+      "title": "File:Mount-huangshan 53319729912.jpg",
+      "photographer": "xiquinhosilva",
+      "licence": "CC BY 2.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mount-huangshan_53319729912.jpg",
+      "repository": "Wikimedia Commons (Unsplash/Pexels were not reachable from the box)",
+      "usedAs": "hero collage; section image · Szabályozás",
+      "modifications": "resized/cropped for display",
+      "alt": {
+        "hu": "Huangshan hegyei",
+        "en": "Huangshan mountains",
+        "zh": "黄山"
+      }
+    }
+  ],
+  "heroCollage": {
+    "illustration": "illus_header.webp",
+    "photos": [
+      "photos/photo_mountains.webp",
+      "photos/photo_tea.webp",
+      "photos/photo_lattice.webp (desktop only)"
+    ]
+  },
+  "sectionImages": [
+    {
+      "section": "Olvasás / 阅读",
+      "photo": "photos/photo_lattice.webp"
+    },
+    {
+      "section": "Szabályozás / 监管",
+      "photo": "photos/photo_mountains.webp"
+    },
+    {
+      "section": "Tartalom / 内容",
+      "photo": "photos/photo_bamboo.webp"
+    },
+    {
+      "section": "Gyakorlat / 实践",
+      "photo": "photos/photo_tea.webp"
+    },
+    {
+      "section": "Függelék / 附录",
+      "photo": "photos/photo_guilin.webp"
+    }
+  ],
+  "photoCreditNote": {
+    "hu": "Fotók: Wikimedia Commons, a feltüntetett szerzők és licencek szerint.",
+    "en": "Photos: Wikimedia Commons, by the credited authors under the stated licences.",
+    "zh": "照片：来自维基共享资源，作者与许可如上所示。"
+  }
+}
