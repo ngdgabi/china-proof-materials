@@ -20,7 +20,7 @@ AI assisted in preparing the draft and the author reviewed and finalised it.
 | Magyar | [docs/hu/GUIDE.md](docs/hu/GUIDE.md) | [exports/hu/GUIDE.pdf](exports/hu/GUIDE.pdf) | [exports/hu/GUIDE.docx](exports/hu/GUIDE.docx) |
 | 简体中文 | [docs/zh/GUIDE.md](docs/zh/GUIDE.md) | [exports/zh/GUIDE.pdf](exports/zh/GUIDE.pdf) | [exports/zh/GUIDE.docx](exports/zh/GUIDE.docx) |
 
-The same HTML is under `docs/html/`. Each claim that states a rule, a measurement, or an interpretive risk is dated and linked in the guide. The three labels are kept apart on purpose.
+The same HTML is under `docs/html/`. Each claim that states a rule, a measurement, or an interpretive risk is dated and linked in the guide. The three labels are kept apart on purpose. Three appendices record the reported 2013 communiqué (Document 9, unofficial translation, not a statute), what GreatFire displayed on 12 December 2026, and what official PRC texts say about international networking. Those official texts do not use the expression “Great Firewall”.
 
 Regenerate the HTML, PDF, and DOCX from the Markdown, on a machine with `python-docx` and WeasyPrint and the Noto and Droid fonts used by `scripts/export_guides.py`:
 

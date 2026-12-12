@@ -20,7 +20,7 @@
 | English | [docs/en/GUIDE.md](docs/en/GUIDE.md) | [exports/en/GUIDE.pdf](exports/en/GUIDE.pdf) | [exports/en/GUIDE.docx](exports/en/GUIDE.docx) |
 | Magyar | [docs/hu/GUIDE.md](docs/hu/GUIDE.md) | [exports/hu/GUIDE.pdf](exports/hu/GUIDE.pdf) | [exports/hu/GUIDE.docx](exports/hu/GUIDE.docx) |
 
-HTML 在 `docs/html/` 下。指南把规则、测量和解释性风险分开，并为论述注明日期和链接。
+HTML 在 `docs/html/` 下。指南把规则、测量和解释性风险分开，并为论述注明日期和链接。三个附录分别记录所报道的2013年通报（9号文件，非官方译文，不是制定法）、GreatFire 在2026年12月12日页面上显示的内容，以及中国官方文本对国际联网所说的话。这些官方文本不使用“Great Firewall”这一说法。
 
 在装有 `python-docx`、WeasyPrint，以及 `scripts/export_guides.py` 所用 Noto 与 Droid 字体的机器上，可从 Markdown 重新生成 HTML、PDF 和 DOCX：
 
