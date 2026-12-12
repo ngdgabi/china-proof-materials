@@ -20,7 +20,7 @@ A piszkozat elkészítésében mesterséges intelligencia segített, a szerző �
 | English | [docs/en/GUIDE.md](docs/en/GUIDE.md) | [exports/en/GUIDE.pdf](exports/en/GUIDE.pdf) | [exports/en/GUIDE.docx](exports/en/GUIDE.docx) |
 | 简体中文 | [docs/zh/GUIDE.md](docs/zh/GUIDE.md) | [exports/zh/GUIDE.pdf](exports/zh/GUIDE.pdf) | [exports/zh/GUIDE.docx](exports/zh/GUIDE.docx) |
 
-A HTML a `docs/html/` alatt van. A szabályt, a mérést és az értelmezési kockázatot az útmutató szétválasztja, és a megállapításokat dátumozza és linkeli.
+A HTML a `docs/html/` alatt van. A szabályt, a mérést és az értelmezési kockázatot az útmutató szétválasztja, és a megállapításokat dátumozza és linkeli. Három függelék rögzíti a beszámolt 2013-as közleményt (9. számú dokumentum, nem hivatalos fordítás, nem törvény), azt, amit a GreatFire 2026. december 12-én mutatott, és azt, amit a hivatalos kínai szövegek a nemzetközi hálózatba kapcsolásról mondanak. Ezek a hivatalos szövegek nem használják a „Great Firewall” kifejezést.
 
 A HTML, a PDF és a DOCX újraépítése a Markdownból, olyan gépen, amelyen megvan a `python-docx`, a WeasyPrint, valamint a `scripts/export_guides.py` által használt Noto- és Droid-betűtípus:
 
