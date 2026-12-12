@@ -10,7 +10,7 @@ These terms apply to the site published from the repository ngdgabi/china-proof-
 
 The site is free. It is a static informational and educational site: a guide for preparing teaching, research, and software materials, and a checker. It is hosted on GitHub Pages. The host is GitHub, Inc.
 
-The pages do not set cookies. They do not use analytics, tracking scripts, external fonts, or a content-delivery network. They do not contain a form that sends data to a server. The chosen colour theme, and on the checker the chosen language, stay in the browser’s local storage on the device and are not sent to the operator.
+The pages do not set cookies. They do not use analytics, tracking scripts, external fonts, or a content-delivery network. They do not contain a form that sends data to a server. The chosen colour theme, and the language chosen on the checker, stay in the browser’s local storage on the device and are not sent to the operator.
 
 The checker runs entirely in the browser. A file you select, or text you paste, is read on that device. It is not uploaded to the operator or to any other server.
 

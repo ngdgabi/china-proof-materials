@@ -477,7 +477,8 @@ function creditLine(photo, lang) {
     en: ["Photo", "source"],
     zh: ["照片", "来源"],
   }[lang];
-  return `<li>${labels[0]}: ${escapeHtml(photo.photographer)}, <a href="${escapeHtml(photo.licenceUrl)}" rel="noopener">${escapeHtml(photo.licence)}</a>, <a href="${escapeHtml(photo.sourceUrl)}" rel="noopener">${labels[1]}</a></li>`;
+  const sep = lang === "zh" ? "：" : ": ";
+  return `<li>${labels[0]}${sep}${escapeHtml(photo.photographer)}, <a href="${escapeHtml(photo.licenceUrl)}" rel="noopener">${escapeHtml(photo.licence)}</a>, <a href="${escapeHtml(photo.sourceUrl)}" rel="noopener">${labels[1]}</a></li>`;
 }
 
 function homeVisuals(lang, here) {

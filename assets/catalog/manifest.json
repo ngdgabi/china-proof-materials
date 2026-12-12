@@ -99,7 +99,7 @@
       "slug": "s2-2",
       "title": {
         "hu": "2.2 Az AI által előállított és szintetikus tartalom jelölése",
-        "en": "2.2 Labeling of AI-generated and synthetic content",
+        "en": "2.2 Labelling of AI-generated and synthetic content",
         "zh": "2.2 人工智能生成合成内容的标识"
       },
       "image": "illus_s2-8.webp",
@@ -243,7 +243,7 @@
       "slug": "s3-1",
       "title": {
         "hu": "3.1 Helyek, események és szervezetek, amelyek átnézést vonnak maguk után",
-        "en": "3.1 Places, events, and organisations that draw review",
+        "en": "3.1 Places, events, and organisations that attract review",
         "zh": "3.1 会引出审看的地方、事件和组织"
       },
       "image": "illus_s3-1.webp",
