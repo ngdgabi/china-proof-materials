@@ -22,16 +22,16 @@ GitHub Pages 可能出于安全原因记录访问者的 IP 地址。这项处理
 
 ## 自愿支持
 
-可以通过 PayPal 和 Revolut 发送自愿支持。支付宝，以及经 Stripe 的银行卡，目前尚未开通。这些服务方是各自隐私声明下的独立控制者：[PayPal](https://www.paypal.com/legalhub/privacy-full)、[Revolut](https://www.revolut.com/privacy-policy/)、[Stripe](https://stripe.com/privacy)。如果以后开通支付宝途径，适用支付宝自己的声明。
+可以通过 PayPal 和 Revolut 发送自愿支持。可以通过 Stripe 使用银行卡付款。支付宝将在 Stripe 批准后显示在付款页面。这些服务方是各自隐私声明下的独立控制者：[PayPal](https://www.paypal.com/legalhub/privacy-full)、[Revolut](https://www.revolut.com/privacy-policy/)、[Stripe](https://stripe.com/privacy)。支付宝显示在付款页面后，适用支付宝自己的声明。
 
-运营者只收到服务方转来的内容：姓名、电子邮箱、金额和留言，用于记账。根据匈牙利会计法（2000 年第 C 号法律）第 169 条（Szt. 169. §），会计凭证保存 8 年。在这项义务适用时，删除权并不在该期限届满前删除该凭证。
+运营者只收到服务方转来的内容：姓名、电子邮箱、金额和留言，用于记账。根据匈牙利会计法（2000 年第 C 号法律）第 169 条（Szt. 169. §），会计凭证保存 8 年。在这项义务适用时，删除权并不能使该凭证在该期限届满前被删除。
 
-支持是自愿的。它不购买服务或内容。除法律要求退还的情形外，不予退还。开具发票的服务是另行约定。
+支持是自愿的。它不购买服务或内容，除法律要求退还的情形外，不予退还。通过 Stripe 的付款是教学与研究材料及咨询的开票购买，金额由付款人选择。开票购买是另行约定。
 
 有些付款页面从中国大陆可能打不开。这是可达性说明，不是对服务方的评价。
 
 ## 权利
 
-您可以要求查阅与您有关的个人数据、更正、删除、限制处理、反对处理，以及要求可携带。请求发到运营者的电子邮箱。
+您可以要求查阅与您有关的个人数据、更正、删除、限制处理、反对处理，以及要求数据可携带。请求发到运营者的电子邮箱。
 
 可以向国家数据保护和信息自由局（Nemzeti Adatvédelmi és Információszabadság Hatóság）投诉：1055 Budapest, Falk Miksa utca 9–11.，[naih.hu](https://naih.hu)。

@@ -22,16 +22,16 @@ A GitHub Pages biztonsági okból naplózhatja a látogató IP-címét. Ezt a Gi
 
 ## Önkéntes támogatás
 
-PayPalon és Revoluton önkéntes hozzájárulás küldhető. Az Alipay, illetve a bankkártyás fizetés Stripe-on keresztül még nincs megnyitva. Ezek a szolgáltatók önálló adatkezelők, a saját tájékoztatójuk szerint: [PayPal](https://www.paypal.com/legalhub/privacy-full), [Revolut](https://www.revolut.com/privacy-policy/), [Stripe](https://stripe.com/privacy). Ha az Alipay-út később megnyílik, arra az Alipay saját tájékoztatója vonatkozik.
+PayPalon és Revoluton önkéntes hozzájárulás küldhető. Bankkártyás fizetés Stripe-on keresztül küldhető. Az Alipay a Stripe jóváhagyása után jelenik meg a fizetőoldalon. Ezek a szolgáltatók önálló adatkezelők, a saját tájékoztatójuk szerint: [PayPal](https://www.paypal.com/legalhub/privacy-full), [Revolut](https://www.revolut.com/privacy-policy/), [Stripe](https://stripe.com/privacy). Ha az Alipay megjelenik a fizetőoldalon, arra az Alipay saját tájékoztatója vonatkozik.
 
 Az üzemeltető csak azt kapja meg, amit a szolgáltató átad: nevet, e-mail-címet, összeget és üzenetet, a könyveléshez. A számvitelről szóló 2000. évi C. törvény 169. §-a szerint a számviteli bizonylat 8 évig megőrzendő. Ahol ez a kötelezettség fennáll, a törléshez való jog eddig a határidőig nem törli a bizonylatot.
 
-A hozzájárulás önkéntes. Nem vásárol szolgáltatást vagy tartalmat. Nem jár vissza, kivéve ahol a jogszabály visszatérítést ír elő. A kiszámlázott szolgáltatás külön megállapodás.
+A hozzájárulás önkéntes. Nem vásárol szolgáltatást vagy tartalmat, és nem jár vissza, kivéve ahol a jogszabály visszatérítést ír elő. A Stripe-on keresztüli fizetés oktatási és kutatási anyagok, valamint tanácsadás számlás vásárlása, és az összeget a fizető választja. A számlás vásárlás külön megállapodás.
 
-Egyes fizetési oldalak a szárazföldi Kínából nem biztos, hogy megnyílnak. Ez az elérhetőségről szól, nem a szolgáltatók értékelése.
+Egyes fizetési oldalak a szárazföldi Kínából nem biztos, hogy megnyílnak. Ez az elérhetőségről szól, nem a szolgáltatók értékeléséről.
 
 ## Jogok
 
-Az érintett kérheti a rá vonatkozó adat elérését, helyesbítését, törlését, a kezelés korlátozását, tiltakozhat a kezelés ellen, és kérheti az adatok hordozhatóságát. A kérés az üzemeltető e-mail-címére küldhető.
+Az érintett kérheti a rá vonatkozó adatokhoz való hozzáférést, azok helyesbítését, törlését, a kezelés korlátozását, tiltakozhat a kezelés ellen, és kérheti az adatok hordozhatóságát. A kérés az üzemeltető e-mail-címére küldhető.
 
 Panasz a Nemzeti Adatvédelmi és Információszabadság Hatóságnál tehető: 1055 Budapest, Falk Miksa utca 9–11., [naih.hu](https://naih.hu).

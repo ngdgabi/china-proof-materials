@@ -10,7 +10,7 @@ These terms apply to the site published from the repository ngdgabi/china-proof-
 
 The site is free. It is a static informational and educational site: a guide for preparing teaching, research, and software materials, and a checker. It is hosted on GitHub Pages. The host is GitHub, Inc.
 
-The pages do not set cookies. They do not use analytics, tracking scripts, external fonts, or a content-delivery network. They do not contain a form that sends data to a server. The chosen colour theme, and on the checker the chosen language, stay in the browser’s local storage on the device and are not sent to the operator.
+The pages do not set cookies. They do not use analytics, tracking scripts, external fonts, or a content-delivery network. They do not contain a form that sends data to a server. The chosen colour theme, and the language chosen on the checker, stay in the browser’s local storage on the device and are not sent to the operator.
 
 The checker runs entirely in the browser. A file you select, or text you paste, is read on that device. It is not uploaded to the operator or to any other server.
 
@@ -26,7 +26,7 @@ The repository has no licence file. Its package.json says “SEE README”, and 
 
 ## Voluntary support
 
-A voluntary contribution can be sent with PayPal or Revolut. Alipay, or a card payment through Stripe, is not offered yet. A contribution does not buy any service or any content on this site. It is not refundable, except where the law requires a refund. If the operator invoices a service, that service is a separate agreement, not these terms.
+A voluntary contribution can be sent with PayPal or Revolut. A card payment can be sent through Stripe in EUR, USD, or CNY. The payer chooses the amount. That payment is an invoiced purchase of educational and research materials and consulting. Alipay will appear at checkout once Stripe approves it. A voluntary contribution does not buy any service or any content on this site. It is not refundable, except where the law requires a refund. The invoiced purchase is a separate agreement, not these terms.
 
 ## Law and language
 

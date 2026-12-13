@@ -39,7 +39,29 @@ test("every card image has alt text in all three languages and photo credits ren
       assert.ok(html.includes(`alt="${photo.alt[lang]}"`), `${lang} ${photo.id} alt`);
     }
     assert.equal(/fonts\.googleapis|cdn\.simpleicons|jsdelivr/.test(html), false);
+    assert.ok(html.includes('class="section-head"'), `${lang} section headings`);
   }
+  const fontsCss = readFileSync(join(dir, "assets", "fonts.css"), "utf8");
+  const catalogCss = readFileSync(join(dir, "assets", "catalog.css"), "utf8");
+  assert.match(catalogCss, /Source Sans 3/);
+  assert.match(fontsCss, /U\+0100-02AF/);
+  assert.equal(/fonts\.googleapis|cdn\.jsdelivr/.test(fontsCss + catalogCss), false);
+  for (const file of [
+    "source-sans-3-latin-400-normal.woff2",
+    "source-sans-3-latin-ext-400-normal.woff2",
+    "source-sans-3-latin-600-normal.woff2",
+    "source-sans-3-latin-ext-600-normal.woff2",
+    "source-serif-4-latin-600-normal.woff2",
+    "source-serif-4-latin-ext-600-normal.woff2",
+    "source-code-pro-latin-400-normal.woff2",
+    "source-code-pro-latin-ext-400-normal.woff2",
+  ]) {
+    const bytes = readFileSync(join(dir, "assets", "fonts", file));
+    assert.ok(bytes.length > 1000, file);
+  }
+  const checkerCss = readFileSync(join(dir, "checker", "web", "styles.css"), "utf8");
+  assert.match(checkerCss, /Source Code Pro/);
+  assert.equal(/fonts\.googleapis/.test(checkerCss), false);
   const appendix = readFileSync(join(dir, "read/app-a/index.html"), "utf8");
   assert.ok(appendix.includes(manifest.headerImages["app-a"].alt.hu));
   assert.ok(appendix.includes(manifest.credit.hu));

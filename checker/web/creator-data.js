@@ -14,7 +14,9 @@ export const CREATOR = {
   ],
   "supportLead": {
     "zh": [
-      "alipay",
+      "stripe-cny",
+      "stripe-eur",
+      "stripe-usd",
       "wechat"
     ]
   },
@@ -64,18 +66,46 @@ export const CREATOR = {
       "icon": "revolut"
     },
     {
-      "id": "alipay",
-      "label": "Alipay",
-      "url": null,
+      "id": "stripe-eur",
+      "label": {
+        "hu": "Kártya / Alipay · EUR",
+        "en": "Card / Alipay · EUR",
+        "zh": "银行卡 / 支付宝 · 欧元"
+      },
+      "url": "https://buy.stripe.com/3cI7sM869gtc0pp7jC3ks01",
       "icon": [
-        "alipay",
-        "stripe"
+        "stripe",
+        "alipay"
       ],
-      "placeholder": {
-        "hu": "Alipay / kártya (Stripe) – hamarosan",
-        "en": "Alipay / card (Stripe) – coming soon",
-        "zh": "支付宝 / 银行卡（Stripe）——即将推出"
-      }
+      "button": true
+    },
+    {
+      "id": "stripe-usd",
+      "label": {
+        "hu": "Kártya / Alipay · USD",
+        "en": "Card / Alipay · USD",
+        "zh": "银行卡 / 支付宝 · 美元"
+      },
+      "url": "https://buy.stripe.com/5kQaEYbilel4fkj9rK3ks02",
+      "icon": [
+        "stripe",
+        "alipay"
+      ],
+      "button": true
+    },
+    {
+      "id": "stripe-cny",
+      "label": {
+        "hu": "Kártya / Alipay · CNY",
+        "en": "Card / Alipay · CNY",
+        "zh": "银行卡 / 支付宝 · 人民币"
+      },
+      "url": "https://buy.stripe.com/9B614ofyB5OyegfcDW3ks03",
+      "icon": [
+        "stripe",
+        "alipay"
+      ],
+      "button": true
     }
   ],
   "text": {
@@ -99,6 +129,16 @@ export const CREATOR = {
       "en": "If you find the material useful, a voluntary contribution can help its development.",
       "zh": "如果这些材料对您有用，自愿的支持可以帮助继续完善。"
     },
+    "purchaseNote": {
+      "hu": "Kártyával vagy Alipay-jal fizethetsz a Stripe-on, az összeget te választod. Ez oktatási és kutatási anyagok és tanácsadás számlás vásárlása.",
+      "en": "You can pay by card or Alipay on Stripe, and you choose the amount. This is an invoiced purchase of educational and research materials and consulting.",
+      "zh": "可在 Stripe 使用银行卡或支付宝付款，金额由付款人选择。这是教学与研究材料及咨询的开票购买。"
+    },
+    "alipayNote": {
+      "hu": "Az Alipay a Stripe jóváhagyása után jelenik meg a fizetőoldalon.",
+      "en": "Alipay will appear at checkout once Stripe approves it.",
+      "zh": "支付宝将在 Stripe 批准后显示在付款页面。"
+    },
     "profile": {
       "hu": "Egyetemi profil",
       "en": "University profile",
@@ -112,7 +152,7 @@ export const CREATOR = {
     "reachability": {
       "hu": "",
       "en": "",
-      "zh": "这些链接中的一部分服务，从中国大陆可能无法打开。此句只说明可达性，不评价这些服务。"
+      "zh": "这些链接所指向的部分服务，从中国大陆可能无法打开。此句只说明可达性，不评价这些服务。"
     },
     "legalNav": {
       "hu": "Jogi szövegek",

@@ -46,7 +46,7 @@ const UI = {
   hu: {
     brand: "Katalógus",
     kicker: "Szegedi Tudományegyetem",
-    search: "Keresés címre és leírásra",
+    search: "Keresés a címben és a leírásban",
     searchLabel: "Keresés",
     category: "Téma",
     format: "Formátum",
@@ -477,7 +477,8 @@ function creditLine(photo, lang) {
     en: ["Photo", "source"],
     zh: ["照片", "来源"],
   }[lang];
-  return `<li>${labels[0]}: ${escapeHtml(photo.photographer)}, <a href="${escapeHtml(photo.licenceUrl)}" rel="noopener">${escapeHtml(photo.licence)}</a>, <a href="${escapeHtml(photo.sourceUrl)}" rel="noopener">${labels[1]}</a></li>`;
+  const sep = lang === "zh" ? "：" : ": ";
+  return `<li>${labels[0]}${sep}${escapeHtml(photo.photographer)}, <a href="${escapeHtml(photo.licenceUrl)}" rel="noopener">${escapeHtml(photo.licence)}</a>, <a href="${escapeHtml(photo.sourceUrl)}" rel="noopener">${labels[1]}</a></li>`;
 }
 
 function homeVisuals(lang, here) {
@@ -518,10 +519,16 @@ function catalogPage(lang, guide, items, extra) {
   const bits = prefaceBits(guide.preface);
   const here = lang === "hu" ? "" : "../";
   const visuals = homeVisuals(lang, here);
-  const cards = [...items, ...extra].map((item) => {
+  const cards = [];
+  let lastCat = "creator";
+  for (const item of [...items, ...extra]) {
+    if (item.cat !== lastCat) {
+      cards.push(`<h2 class="section-head" data-section="${escapeHtml(item.cat)}">${escapeHtml(ui.cats[item.cat])}</h2>`);
+      lastCat = item.cat;
+    }
     const formats = item.formats.join(",");
     const href = item.href;
-    return `<article class="card" data-item data-cat="${item.cat}" data-formats="${formats}" data-search="${escapeHtml(`${item.title} ${item.description} ${ui.cats[item.cat]}`)}">
+    cards.push(`<article class="card" data-item data-cat="${item.cat}" data-formats="${formats}" data-search="${escapeHtml(`${item.title} ${item.description} ${ui.cats[item.cat]}`)}">
       ${cardFigure(item.id, lang, here, href)}
       <p class="kicker">${escapeHtml(ui.cats[item.cat])}</p>
       <h2><a href="${href}">${escapeHtml(item.title)}</a></h2>
@@ -530,8 +537,9 @@ function catalogPage(lang, guide, items, extra) {
         ${item.formats.map((format) => `<span class="badge">${escapeHtml(format.toUpperCase())}</span>`).join("")}
         <span class="badge">HU · EN · ZH</span>
       </div>
-    </article>`;
-  }).join("\n");
+    </article>`);
+  }
+  const cardHtml = cards.join("\n");
   const lead = creatorCardHtml(creatorData, lang, `${here}checker/web/creator/gabor-daniel-nagy-instagram-512.webp`);
   const catButtons = ["all", ...new Set(["creator", ...items.map((item) => item.cat), ...extra.map((item) => item.cat)])].map((cat) => {
     const label = cat === "all" ? ui.all : ui.cats[cat];
@@ -549,7 +557,7 @@ function catalogPage(lang, guide, items, extra) {
         <h1>${escapeHtml(bits.title)}</h1>
         <p class="dek">${inlineHtml(bits.dek)}</p>
         <p class="meta">${inlineHtml(bits.note)}</p>
-        <p class="meta">${bits.meta.map((line) => escapeHtml(line)).join(" · ")}</p>
+        ${bits.meta.map((line) => `<p class="meta">${escapeHtml(line)}</p>`).join("\n        ")}
       </div>
       ${visuals.collageHtml}
     </div>
@@ -562,18 +570,19 @@ function catalogPage(lang, guide, items, extra) {
   </div>
   <div class="wrap">${visuals.stripHtml}</div>
   <div class="wrap grid" data-catalog>
+    <h2 class="section-head" data-section="creator">${escapeHtml(ui.cats.creator)}</h2>
     ${lead}
-    ${cards}
+    ${cardHtml}
   </div>
   <p class="wrap empty" id="catalog-empty" hidden>${escapeHtml(ui.empty)}</p>
   <div class="wrap">${visuals.credits}</div>
 </main>
 <script src="${here}assets/catalog.js"></script>`;
-  const footNote = `<p>${escapeHtml(bits.meta[0] || "")}</p><p>${inlineHtml(bits.note)}</p>`;
+  const footNote = `${bits.meta.map((line) => `<p>${escapeHtml(line)}</p>`).join("")}<p>${inlineHtml(bits.note)}</p>`;
   return shell({ lang, title: bits.title, body, here, footNote });
 }
 
-function detailPage(lang, item, homeHref, exportPrefix) {
+function detailPage(lang, item, homeHref, exportPrefix, metaLines = []) {
   const ui = UI[lang];
   const parts = [...item.blocks];
   const htmlBits = [blocksToHtml(item.blocks)];
@@ -600,11 +609,13 @@ function detailPage(lang, item, homeHref, exportPrefix) {
       ? illusTag({ here, file: bannerItem.image, file2x: bannerItem.image2x, alt: bannerItem.alt[lang], eager: true, className: "detail-hero" })
       : "";
   const credit = loadMedia().credit[lang];
+  const meta = metaLines.map((line) => `<p class="meta">${escapeHtml(line)}</p>`).join("\n      ");
   const body = `<main id="content" class="wrap article">
     <article class="prose">
       <p class="crumbs"><a href="${homeHref}">${escapeHtml(ui.home)}</a> · ${escapeHtml(ui.cats[item.cat])}</p>
       ${banner ? `<figure class="detail-figure">${banner}<figcaption class="illus-credit">${escapeHtml(credit)}</figcaption></figure>` : ""}
       <h1 id="${anchor(item.rawTitle)}">${inlineHtml(item.rawTitle)}</h1>
+      ${meta}
       ${downloads}
       ${htmlBits.join("\n")}
     </article>
@@ -613,14 +624,15 @@ function detailPage(lang, item, homeHref, exportPrefix) {
   return shell({ lang, title: plain(item.rawTitle), body, here, slug: item.id });
 }
 
-function downloadsPage(lang, homeHref, exportPrefix, description) {
+function downloadsPage(lang, homeHref, exportPrefix, metaLines) {
   const ui = UI[lang];
   const rows = LANGS.map((item) => `<li><a href="${exportPrefix}exports/${item.id}/GUIDE.pdf">${item.label} PDF</a> · <a href="${exportPrefix}exports/${item.id}/GUIDE.docx">${item.label} DOCX</a></li>`).join("");
+  const meta = (Array.isArray(metaLines) ? metaLines : [metaLines]).map((line) => `<p class="meta">${escapeHtml(line)}</p>`).join("\n      ");
   const body = `<main id="content" class="wrap article">
     <article class="prose">
       <p class="crumbs"><a href="${homeHref}">${escapeHtml(ui.home)}</a> · ${escapeHtml(ui.cats.download)}</p>
       <h1>${escapeHtml(ui.downloads)}</h1>
-      <p>${escapeHtml(description)}</p>
+      ${meta}
       <ul>${rows}</ul>
     </article>
     <aside class="toc"><h2>${escapeHtml(ui.toc)}</h2><a href="#${anchor(ui.downloads)}">${escapeHtml(ui.downloads)}</a></aside>
@@ -661,6 +673,8 @@ function build(options = {}) {
   rmSync(out, { recursive: true, force: true });
   mkdirSync(join(out, "assets"), { recursive: true });
   cpSync(join(assetDir, "catalog.css"), join(out, "assets", "catalog.css"));
+  cpSync(join(assetDir, "fonts.css"), join(out, "assets", "fonts.css"));
+  cpSync(join(root, "assets", "fonts"), join(out, "assets", "fonts"), { recursive: true });
   cpSync(join(root, "checker", "web", "creator.css"), join(out, "assets", "creator.css"));
   cpSync(join(assetDir, "catalog.js"), join(out, "assets", "catalog.js"));
   cpSync(join(assetDir, "theme.js"), join(out, "assets", "theme.js"));
@@ -705,7 +719,7 @@ function build(options = {}) {
     cards.push({
       id: "downloads",
       title: UI[lang].downloads,
-      description: bits.meta.find((line) => /2026/.test(line)) || bits.title,
+      description: bits.meta.join(" · ") || bits.title,
       cat: "download",
       href: `${readPrefix}downloads/index.html`,
       formats: ["pdf", "docx"],
@@ -718,12 +732,12 @@ function build(options = {}) {
     for (const item of guide.items) {
       write(
         join(homeDir, "read", item.id, "index.html"),
-        detailPage(lang, item, lang === "hu" ? "../../index.html" : `../../../${guide.lang.home}index.html`, exportPrefix),
+        detailPage(lang, item, lang === "hu" ? "../../index.html" : `../../../${guide.lang.home}index.html`, exportPrefix, bits.meta),
       );
     }
     write(
       join(homeDir, "read", "downloads", "index.html"),
-      downloadsPage(lang, lang === "hu" ? "../../index.html" : `../../../${guide.lang.home}index.html`, exportPrefix, bits.meta.find((line) => /2026/.test(line)) || bits.title),
+      downloadsPage(lang, lang === "hu" ? "../../index.html" : `../../../${guide.lang.home}index.html`, exportPrefix, bits.meta),
     );
     for (const id of ["terms", "privacy"]) {
       const markdown = readFileSync(join(root, "docs", "legal", lang, `${id}.md`), "utf8");

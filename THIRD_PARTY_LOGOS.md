@@ -26,9 +26,21 @@ Simple Icons dedicates its icon artwork to the public domain under [CC0 1.0](htt
 
 Each name and symbol is a trademark of its owner: Academia.edu, Alipay, Facebook, GitHub, Instagram, LinkedIn, PayPal, Revolut, Stripe, WeChat, and X. They are shown here only to identify the linked service. That use does not mean the owner sponsors, endorses, or is affiliated with this site. On the page the marks are filled with the site’s text colour, at 18px, with the service name still written beside them.
 
-A new link picks up a mark when its `icon` field in `creator.json` matches a key in `checker/web/brand-icons.mjs`. The Alipay placeholder uses both `alipay` and `stripe`, because that tile names both. An unknown `icon` value is skipped and the text label remains.
+A new link picks up a mark when its `icon` field in `creator.json` matches a key in `checker/web/brand-icons.mjs`. The Stripe payment buttons use both `stripe` and `alipay`, because each button names both. An unknown `icon` value is skipped and the text label remains.
 
 The LinkedIn file uses `fill="currentColor"` so the mark follows the page colour in light and dark. The other marks are filled the same way when the page draws them.
+
+## Typefaces
+
+The catalog and the checker use three self-hosted faces. Nothing is requested from Google Fonts or any other font CDN. Chinese text is not in these files. It falls through to the system CJK stack (`PingFang SC`, `Hiragino Sans GB`, `Microsoft YaHei`, `Noto Sans CJK SC`, `Songti SC`, `Source Han Serif SC`).
+
+| Face | Role | Files | Licence |
+| --- | --- | --- | --- |
+| Source Sans 3 | UI and body, weights 400 and 600 | `assets/fonts/source-sans-3-latin-400-normal.woff2`, `source-sans-3-latin-ext-400-normal.woff2`, `source-sans-3-latin-600-normal.woff2`, `source-sans-3-latin-ext-600-normal.woff2` | [SIL Open Font License 1.1](https://scripts.sil.org/OFL) |
+| Source Serif 4 | Headings, weight 600 | `assets/fonts/source-serif-4-latin-600-normal.woff2`, `source-serif-4-latin-ext-600-normal.woff2` | [SIL Open Font License 1.1](https://scripts.sil.org/OFL) |
+| Source Code Pro | Code and checker output, weight 400 | `assets/fonts/source-code-pro-latin-400-normal.woff2`, `source-code-pro-latin-ext-400-normal.woff2` | [SIL Open Font License 1.1](https://scripts.sil.org/OFL) |
+
+Adobe designed all three. The files here are the Latin and Latin Extended subsets, so Hungarian accents including ő and ű are covered, and the CJK glyphs are not shipped. `@font-face` rules live in `scripts/site/fonts.css` (catalog) and `checker/web/fonts.css` (checker).
 
 ## Photographs
 

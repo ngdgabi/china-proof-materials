@@ -7,7 +7,7 @@ const UI = {
   en: {
     kicker: "Offline screen · no network",
     title: "China-proof checker",
-    lede: "Screens teaching notes, papers, slides, and source code for the issues in the guide. It runs in this browser, on the files you choose. It does not upload them.",
+    lede: "It screens teaching notes, papers, slides, and source code for the issues in the guide. It runs in this browser, on the files you choose. It does not upload them.",
     files: "Files",
     folder: "Folder",
     scan: "Scan",
@@ -21,7 +21,7 @@ const UI = {
     truncated: "extra matches not listed",
     fix: "Suggested fix",
     sources: "Sources",
-    foot: "Not legal advice. Patterns and rationales are the rule pack reviewed on 2026-12-12. Open the guide beside this page for the distinction between a published rule and an interpretive risk.",
+    foot: "Not legal advice. Patterns and rationales come from the rule pack reviewed on 2026-12-12. Open the guide beside this page for the distinction between a published rule and an interpretive risk.",
   },
   hu: {
     kicker: "Offline szűrés · hálózat nélkül",
@@ -40,7 +40,7 @@ const UI = {
     truncated: "további, nem listázott találat",
     fix: "Javasolt javítás",
     sources: "Források",
-    foot: "Nem jogi tanács. A minták és az indoklások a 2026-12-12-én átnézett szabálycsomagból valók. A közzétett szabály és az értelmezési kockázat különbségét az útmutató írja le.",
+    foot: "Nem jogi tanács. A minták és az indoklások a 2026. december 12-én átnézett szabálycsomagból valók. A közzétett szabály és az értelmezési kockázat különbségét az útmutató írja le.",
   },
   zh: {
     kicker: "离线筛查 · 不联网",
@@ -51,7 +51,7 @@ const UI = {
     scan: "开始筛查",
     clear: "清除",
     paste: "或粘贴一段文字",
-    note: "关键词命中是审阅提示。“规则”状态表示所引文件存在，不表示该文件违法。已核对的行末可写 china-proof-allow: 规则.id。本页不会去扫描指南本身。",
+    note: "关键词命中是审阅提示。“规则”状态表示所引文件存在，不表示被检查的文件违反了该文件。已核对的行末可写 china-proof-allow: 规则.id。本页不会去扫描指南本身。",
     empty: "所选材料中没有命中。",
     filesCount: "个文件",
     findings: "条命中",
